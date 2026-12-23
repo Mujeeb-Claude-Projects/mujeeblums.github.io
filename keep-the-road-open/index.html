@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Keep the road open</title>
+<meta name="description" content="A storm, three road crews and BC’s highways. Then see how simple rules would have done."><meta property="og:title" content="Keep the road open"><meta property="og:description" content="A storm, three road crews and BC’s highways. Then see how simple rules would have done."><meta property="og:image" content="https://mujeeb-claude-projects.github.io/img/keep-the-road-open.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d4656;--deep:#123140;--road:#dcebed;--hot:#ff6a45;--crew:#ffe45c;--ink:#f3fafa;--mid:#a9c9d0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--crew);outline-offset:2px}
+.btn{border:0;border-radius:12px;background:var(--crew);color:#1a2b30;font-weight:900;min-height:48px;padding:8px 20px}.btn.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--mid)}
+#game{height:100svh;min-height:600px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#top{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--deep)}
+#ck{font-weight:900;font-size:21px;white-space:nowrap}#top small{display:block;color:var(--mid);font-size:13px;line-height:1.1}
+#top button{min-height:44px;border-radius:12px;border:0;font-weight:900;padding:4px 14px}#pp{background:var(--crew);color:#1a2b30;min-width:92px}#sp{background:#2b5a6b;min-width:52px}
+#cv{flex:1;height:44px}#cv svg{width:100%;height:100%;display:block}
+#map{position:relative;overflow:hidden}#map svg{width:100%;height:100%;display:block;touch-action:manipulation}
+#map text{font-family:Overpass,sans-serif;pointer-events:none}
+.job{cursor:pointer}.job.sel .hd{stroke:var(--crew);stroke-width:4}.new .hd{animation:pu .7s 5}@keyframes pu{50%{stroke:#fff;stroke-width:9}}
+#pan{background:var(--deep);padding:10px 12px max(12px,env(safe-area-inset-bottom));min-height:176px}
+#say{min-height:42px;font-weight:700;line-height:1.25;margin:0 0 8px;display:flex;align-items:center}
+.cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cr button{border:0;border-radius:14px;background:#2b5a6b;text-align:left;padding:8px 10px;min-height:92px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;gap:3px}
+.cr b{font-weight:900;font-size:16px}.cr .free{box-shadow:inset 0 0 0 3px var(--crew)}.cr .pick{background:var(--crew);color:#1a2b30}.cr button:disabled{opacity:.5}
+@media(min-width:900px){#game{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}#top{grid-column:2;flex-wrap:wrap;padding:18px;align-content:start}#cv{flex:1 0 100%;height:130px;order:9}#map{grid-column:1;grid-row:1/3}#pan{padding:18px}.cr{grid-template-columns:1fr}.cr button{min-height:64px;font-size:16px}#say{font-size:19px;min-height:80px}}
+dialog{border:0;border-radius:24px;background:#f3fafa;color:#123140;padding:26px 24px;width:min(92vw,480px);max-height:94svh}dialog::backdrop{background:#0b2029cc}dialog p{margin:.7em 0}dialog h1{font-size:36px}dialog .btn{width:100%}
+#end{max-width:900px;margin:auto;padding:30px 20px 60px}#end h1{font-size:clamp(34px,8.5vw,56px)}#end h2{font-size:25px;margin:34px 0 12px}
+#big svg{width:100%;height:290px;display:block;margin-top:16px}
+.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-column:1/3;height:16px;border-radius:8px;background:#2b5a6b;display:block}.bars i b{display:block;height:100%;border-radius:8px;background:var(--road)}.bars .me i b{background:var(--crew)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.fine{color:var(--mid);font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main id="game"><header id="top"><div><span id="ck"></span><small id="sv"></small></div><div id="cv" aria-hidden="true"><svg></svg></div><button id="sp" aria-label="Speed">1×</button><button id="pp">Start</button></header>
+<div id="map"></div><section id="pan"><p id="say" role="status"></p><div class="cr" id="cr"></div></section></main>
+<main id="end" hidden></main>
+<dialog id="intro"><h1>Keep the road open</h1><p>A two-day storm is crossing BC. You have <b>three crews</b>. Roads will close faster than you can clear them.</p><p><b>Tap a closure, then a crew.</b> A clearance time is only a range (right 8 times in 10) until a crew gets there and looks. Two crews on one job clear it about 1.6 times as fast. A long detour hurts a town; being cut off from Vancouver hurts it most.</p><p>The clock stops whenever a crew is free and something needs doing.</p><button class="btn" id="go">Start the shift</button><p style="font-size:14px;margin-bottom:0;color:#456">A schematic, not a map. The storm, closures, travel hours and town weights are invented or rounded for play, and Vancouver to Hope never closes, so there’s always a game.</p></dialog>
+<script>
+/* Keep the road open: storm engine. No drawing here, so the same storm can be replayed under different rules. */
+const TOWN={ // x, y on the schematic; w = rough weight; label side
+ van:['Vancouver',58,432,0,'b'],hop:['Hope',133,428,8,'b'],whi:['Whistler',58,348,14,'r'],lil:['Lillooet',108,298,4,'l'],cac:['Cache Creek',163,282,4,'t'],
+ mer:['Merritt',184,364,8,'l'],pri:['Princeton',190,430,5,'b'],kam:['Kamloops',222,304,26,'k'],kel:['Kelowna',246,396,34,'r'],oso:['Osoyoos',244,470,6,'b'],
+ ver:['Vernon',266,350,14,'r'],sic:['Sicamous',290,296,5,'r'],rev:['Revelstoke',326,258,8,'l'],gol:['Golden',364,224,5,'t'],cas:['Castlegar',314,462,12,'b'],
+ cra:['Cranbrook',366,418,14,'t'],wil:['Williams Lake',138,200,11,'r'],pg:['Prince George',150,112,24,'r'],val:['Valemount',262,170,3,'r'],smi:['Smithers',46,84,10,'b'],daw:['Dawson Creek',232,40,12,'r']};
+const ROAD=[['van','hop','1',1.7,0],['hop','mer','5',1.3,3],['mer','kam','5',.9,2],['hop','cac','1',2.3,3],['cac','kam','1',.9,1.4],['van','whi','99',1.6,1.8],['whi','lil','99',2,1.6],['lil','cac','99',1.1,1],
+ ['hop','pri','3',1.6,2],['pri','mer','5A',1.1,1],['pri','oso','3',1.5,1],['oso','kel','97',1.7,1.4],['mer','kel','97C',1.4,2],['kel','ver','97',.7,1],['ver','kam','97',1.4,1],['ver','sic','97A',.9,1],['kam','sic','1',1.6,1.4],
+ ['sic','rev','1',.9,2],['rev','gol','1',1.8,2.4],['gol','cra','95',2.8,1],['oso','cas','3',2.9,1.6],['cas','cra','3',2.9,1.6],['cac','wil','97',2.3,1.6],['wil','pg','97',2.7,1.2],['kam','val','5',3.6,1.2],['val','pg','16',3.1,1],['pg','smi','16',4.2,1.4],['pg','daw','97',4.6,1.6]];
+const KIND={ // median crew-hours, spread, chance
+ tree:['Tree down',2,.45,3],crash:['Truck across the road',3,.5,3],mud:['Mudslide',5.5,.65,3],rock:['Rockfall',6,.7,2.4],wash:['Washout',11,.55,1.4]};
+const TN=Object.keys(TOWN),IDX=Object.fromEntries(TN.map((k,i)=>[k,i])),ADJ=TN.map(()=>[]);
+ROAD.forEach((r,e)=>{const a=IDX[r[0]],b=IDX[r[1]];ADJ[a].push([b,e,r[3]]);ADJ[b].push([a,e,r[3]])});
+const WT=TN.map(k=>TOWN[k][3]),WS=WT.reduce((a,b)=>a+b,0),END=48,DT=.1;
+function dist(src,shut){const d=Array(TN.length).fill(Infinity),p=Array(TN.length).fill(-1),v=[];d[src]=0;for(;;){let u=-1;for(let i=0;i<d.length;i++)if(!v[i]&&d[i]<Infinity&&(u<0||d[i]<d[u]))u=i;if(u<0)return{d,p};v[u]=1;for(const[n,e,c]of ADJ[u])if(!shut.has(e)&&d[u]+c<d[n]){d[n]=d[u]+c;p[n]=u}}}
+const BASE=dist(0,new Set).d;
+const service=shut=>{const{d}=dist(0,shut);let q=0;for(let i=1;i<d.length;i++)q+=WT[i]*(d[i]<Infinity?Math.min(1,BASE[i]/d[i]):0);return q/WS};
+function rng(s){s=(s*2654435761)>>>0||1;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function storm(seed){const r=rng(seed),N=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r()),L=[];const pick=(a,w)=>{let x=r()*w.reduce((p,c)=>p+c,0);for(let i=0;i<a.length;i++)if((x-=w[i])<0)return a[i];return a[a.length-1]};
+ let t=.6;const ks=Object.keys(KIND);while(L.length<19){const last=L.map(x=>x.e),e=pick(ROAD.map((_,i)=>i),ROAD.map((x,i)=>last.includes(i)?0:x[4])),k=L.length==0?'mud':pick(ks,ks.map(k=>KIND[k][3])),[,m,sg]=KIND[k];
+  const work=Math.min(20,Math.max(.6,m*Math.exp(sg*N())));L.push({id:L.length,e,k,t0:+t.toFixed(1),work:+work.toFixed(1),lo:m*Math.exp(-1.28*sg),hi:m*Math.exp(1.28*sg)});t+=L.length<5?.7+r()*1.1:.8+r()*2.6}
+ return L.filter(x=>x.t0<END-10)}
+const START=['hop','kam','pg'];
+const init=S=>({t:0,S,left:S.map(x=>x.work),st:S.map(()=>0),seen:S.map(()=>false),cr:START.map(k=>({n:IDX[k],to:-1,p:0,job:-1,on:false,stuck:false})),Q:[1],loss:0,shut:new Set,q:1,log:[]}); // st 0 waiting,1 closed,2 cleared
+const clone=g=>({...g,left:[...g.left],st:[...g.st],seen:[...g.seen],cr:g.cr.map(c=>({...c})),Q:[...g.Q],shut:new Set(g.shut),log:[]});
+const reshut=g=>{g.shut=new Set;g.S.forEach((s,i)=>g.st[i]==1&&g.shut.add(s.e));g.q=service(g.shut)};
+/* hours for crew c to reach closure j; Infinity if every way is blocked */
+function eta(g,c,j){const f=c.to>=0?c.to:c.n,rem=c.to>=0?legLen(c)*(1-c.p):0,{d}=dist(f,g.shut),r=ROAD[g.S[j].e],a=IDX[r[0]],b=IDX[r[1]];if(c.on&&c.job==j)return 0;return rem+Math.min(d[a],d[b])}
+const legLen=c=>ADJ[c.n].find(x=>x[0]==c.to)[2];
+function next(g,c){const r=ROAD[g.S[c.job].e],a=IDX[r[0]],b=IDX[r[1]];if(c.n==a||c.n==b){c.on=true;c.stuck=false;g.seen[c.job]=true;return}
+ const{d,p}=dist(c.n,g.shut),z=d[a]<=d[b]?a:b;if(d[z]==Infinity){c.stuck=true;return}c.stuck=false;let u=z;while(p[u]!=c.n)u=p[u];c.to=u;c.p=0}
+function send(g,i,j,note=true){const c=g.cr[i];if(note)g.log.push({t:g.t,i,j,g:clone(g)});c.job=j;c.on=false;c.stuck=false;if(c.to<0&&j>=0)next(g,c)}
+/* one step; returns list of things that happened */
+function step(g){const ev=[];g.t=+(g.t+DT).toFixed(2);let ch=false;
+ g.S.forEach((s,i)=>{if(!g.st[i]&&s.t0<=g.t+1e-9){if(g.S.some((o,k)=>k!=i&&g.st[k]==1&&o.e==s.e)){g.st[i]=2;return}g.st[i]=1;ch=true;ev.push(['shut',i])}});if(ch)reshut(g);
+ g.cr.forEach((c,i)=>{if(c.to>=0){c.p+=DT/legLen(c);if(c.p>=1-1e-9){c.n=c.to;c.to=-1;c.p=0;if(c.job>=0){next(g,c);if(c.on)ev.push(['site',c.job,i])}}}else if(c.job>=0&&!c.on){next(g,c);if(c.on)ev.push(['site',c.job,i])}});
+ const m={};g.cr.forEach(c=>{if(c.on&&c.job>=0)m[c.job]=(m[c.job]||0)+1});let o=false;for(const j in m){g.left[j]-=DT*[0,1,1.6,2][m[j]];if(g.left[j]<=0){g.st[j]=2;o=true;ev.push(['open',+j]);g.cr.forEach(c=>{if(c.job==j){c.job=-1;c.on=false;c.stuck=false}})}}
+ if(o)reshut(g);g.loss+=(1-g.q)*DT;g.Q.push(g.q);return ev}
+const RULE={ // simple dispatch rules: choose a job for a free crew
+ near:['Always the nearest closure',(g,c,L)=>best(L,j=>-eta(g,c,j))],
+ first:['First closed, first cleared',(g,c,L)=>best(L,j=>-g.S[j].t0)],
+ worst:['Whatever hurts towns most',(g,c,L)=>best(L,j=>{const s=new Set(g.shut);s.delete(g.S[j].e);const k=g.seen[j]?Math.max(.3,g.left[j]):KIND[g.S[j].k][1];return(service(s)-g.q+.002)/(eta(g,c,j)+k)})]};
+function best(L,f){let b=-1,v=-Infinity;for(const j of L){const x=f(j);if(x>v){v=x;b=j}}return b}
+function auto(g,rule){g.cr.forEach((c,i)=>{if(c.job>=0)return;const L=g.S.map((_,j)=>j).filter(j=>g.st[j]==1&&!g.cr.some(k=>k.job==j)&&eta(g,c,j)<Infinity);if(L.length){const j=RULE[rule][1](g,c,L);if(j>=0)send(g,i,j,false)}})}
+function run(g,rule){while(g.t<END-1e-9){auto(g,rule);step(g)}return g}
+/* with hindsight: which single choice cost the most, if everything after it had been handled sensibly? */
+function regret(log){let w=null;for(const L of log){const res=j=>{const g=clone(L.g);send(g,L.i,j,false);return run(g,'worst').loss},mine=res(L.j);L.g.S.forEach((_,j)=>{if(j==L.j||L.g.st[j]!=1||L.g.cr.some((c,k)=>k!=L.i&&c.job==j)||eta(L.g,L.g.cr[L.i],j)==Infinity)return;const d=mine-res(j);if(d>.05&&(!w||d>w.d))w={d,t:L.t,i:L.i,j:L.j,k:j}})}return w}
+</script>
+<script>{
+const $=i=>document.getElementById(i),X=i=>TOWN[TN[i]][1],Y=i=>TOWN[TN[i]][2],rn=e=>`Hwy ${ROAD[e][2]}, ${TOWN[ROAD[e][0]][0]} to ${TOWN[ROAD[e][1]][0]}`,ends=e=>[IDX[ROAD[e][0]],IDX[ROAD[e][1]]];
+const hr=h=>h<.95?Math.max(10,Math.round(h*6)*10)+' min':h<10?(Math.round(h*2)/2)+' h':Math.round(h)+' h';
+const clock=t=>{const m=Math.round((18+t)*60),d=['Fri','Sat','Sun','Mon'][m/1440|0];return `${d} ${String((m/60|0)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+const rg=(g,j)=>{const k=[1,1,1.6,2][g.cr.filter(c=>c.on&&c.job==j).length],L=g.left[j]/k;return g.seen[j]?`${hr(Math.max(.2,L*.88))} to ${hr(L*1.12)} left`:`${hr(KIND[g.S[j].k]&&g.S[j].lo)} to ${hr(g.S[j].hi)}, not yet inspected`};
+let no=1;try{no=+localStorage.roadStorm||1}catch(e){}
+let g,play=false,spd=1,sel=-1,csel=-1,news={},last=0,acc=0,over=false;
+/* ---- map ---- */
+const IC={tree:'<path d="M0-8L6 0H3L7 6H-7L-3 0H-6zM-1.5 6h3v3h-3z" fill="#123140"/>',crash:'<path d="M-8-4H2V4H-8zM3-1H6L8 2V4H3z" fill="#123140"/><circle cx="-4" cy="5" r="2.2" fill="#123140"/><circle cx="5" cy="5" r="2.2" fill="#123140"/>',mud:'<path d="M-8 6Q-6-7 0-7Q3-3 4 0Q7 1 8 6z" fill="#123140"/>',rock:'<path d="M-8 6L-6-2L-1-5L2 0L4-3L8 1V6z" fill="#123140"/>',wash:'<path d="M-8-3q4-4 8 0t8 0M-8 3q4-4 8 0t8 0" stroke="#123140" stroke-width="2.6" fill="none"/>'};
+$('map').innerHTML=`<svg viewBox="0 10 400 482" preserveAspectRatio="xMidYMid meet"><defs><pattern id="rn" width="26" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path d="M4 2v9M17 18v9" stroke="#fff" stroke-opacity=".07" stroke-width="1.6"/></pattern></defs>
+<path d="M-600-300H20Q6 60 22 130T14 250Q50 300 34 350T44 420Q36 460 60 470L64 900H-600z" fill="#123140"/><path d="M-600-300H1200V900H-600z" fill="url(#rn)"/>
+<g id="rd">${ROAD.map((r,e)=>{const[a,b]=ends(e);return `<path id="e${e}" d="M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}" stroke="var(--road)" stroke-width="${/^(1|5|16|97)$/.test(r[2])?6.5:4.5}" stroke-linecap="round"/>`}).join('')}</g><g id="tw"></g><g id="jb"></g><g id="cw" pointer-events="none"></g></svg>`;
+const LP={l:[-11,4,'end'],r:[11,4,'start'],t:[0,-11,'middle'],b:[0,20,'middle'],k:[-9,17,'end']};
+function drawMap(){const D=dist(0,g.shut).d;
+ ROAD.forEach((_,e)=>{const p=$('e'+e),s=g.shut.has(e);p.setAttribute('stroke',s?'var(--hot)':'var(--road)');p.setAttribute('stroke-dasharray',s?'2 11':'')});
+ $('tw').innerHTML=TN.map((k,i)=>{const cut=D[i]==Infinity,q=cut?0:i?Math.min(1,BASE[i]/D[i]):1,[dx,dy,an]=LP[TOWN[k][4]],r=4.5+Math.sqrt(TOWN[k][3])*.75+(i?0:4);return `<circle cx="${X(i)}" cy="${Y(i)}" r="${r}" fill="${cut?'#123140':q<.98?'#ffb59f':'#fff'}" stroke="${cut?'var(--hot)':'#123140'}" stroke-width="3"/><text x="${X(i)+dx}" y="${Y(i)+dy}" text-anchor="${an}" font-size="12.5" font-weight="700" fill="${cut?'#ff9d84':'#f3fafa'}" stroke="#1d4656" stroke-width="3.4" paint-order="stroke">${TOWN[k][0]}</text>`}).join('');
+ $('jb').innerHTML=g.S.map((s,j)=>{if(g.st[j]!=1)return'';const[a,b]=ends(s.e),x=(X(a)+X(b))/2,y=(Y(a)+Y(b))/2,w=g.seen[j]?1-g.left[j]/s.work:0,t=g.cr.some(c=>c.job==j);return `<g class="job ${sel==j?'sel':''} ${news[j]>g.t?'new':''}" data-j="${j}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${KIND[s.k][0]}, ${rn(s.e)}"><circle r="24" fill="transparent"/><circle class="hd" r="14" fill="var(--hot)" stroke="${t?'#fff':'#123140'}" stroke-width="2.5"/>${w>0?`<circle r="17.5" fill="none" stroke="var(--crew)" stroke-width="3.5" stroke-dasharray="${110*w} 110" transform="rotate(-90)"/>`:''}${IC[s.k]}</g>`}).join('');
+ $('cw').innerHTML=g.cr.map((c,i)=>{let x=X(c.n),y=Y(c.n);if(c.to>=0){x+=(X(c.to)-x)*c.p;y+=(Y(c.to)-y)*c.p}else if(c.on){const[a,b]=ends(g.S[c.job].e),o=c.n==a?b:a;x+=(X(o)-x)*.26;y+=(Y(o)-y)*.26}x+=[-7,7,0][i]*.7;y-=8;return `<g transform="translate(${x} ${y})"><path d="M-11-9H11V7H4L0 13L-4 7H-11z" fill="var(--crew)" stroke="#123140" stroke-width="2.5" stroke-linejoin="round"/><text y="4" text-anchor="middle" font-size="14" font-weight="900" fill="#123140">${i+1}</text></g>`}).join('')}
+/* ---- panel ---- */
+function stat(c){if(c.job<0)return c.to>=0?'Pulling in at '+TOWN[TN[c.to]][0]:'Free at '+TOWN[TN[c.n]][0];const k=KIND[g.S[c.job].k][0];return c.on?`On site: ${k.toLowerCase()}. ${rg(g,c.job)}`:c.stuck?'No way through yet. Waiting at '+TOWN[TN[c.n]][0]:`Driving to ${k.toLowerCase()}, ${hr(eta(g,c,c.job))} away`}
+function drawPan(){$('ck').textContent=clock(g.t);$('sv').textContent=`${Math.round(g.q*100)}% service`;$('pp').textContent=play?'Pause':g.t?'Go on':'Start';
+ $('cr').innerHTML=g.cr.map((c,i)=>{const on=sel>=0,e=on?eta(g,c,sel):0,me=on&&c.job==sel;return `<button data-i="${i}" class="${csel==i?'pick':c.job<0?'free':''}" ${on&&(e==Infinity||me)?'disabled':''}><b>${on&&!me?'Send crew '+(i+1):'Crew '+(i+1)}</b><span>${on?me?'Already on this one':e==Infinity?'Can’t get there':`${hr(e)} away${c.job>=0?', leaves its job':''}`:stat(c)}</span></button>`}).join('');
+ const S=sel>=0?g.S[sel]:0;if(S)$('say').textContent=`${KIND[S.k][0]}, ${rn(S.e)}. Clearing it: ${rg(g,sel)}.`;else if(csel>=0)$('say').textContent=`Crew ${csel+1}: now tap a closure.`;else $('say').textContent=line}
+let line='';
+function drawCurve(){const s=$('cv').firstChild,w=s.clientWidth||100,h=s.clientHeight||44;s.innerHTML=curve([[g.Q,'var(--crew)',2.5]],w,h,2,.6)}
+const curve=(L,w,h,p,ax)=>L.map(([Q,c,k])=>{const m=END/DT,x=i=>p+(w-2*p)*i/m,y=q=>p+(h-2*p)*Math.min(1,(1-q)/(ax||1)),st=Math.max(1,Q.length/400|0);let d='';for(let i=0;i<Q.length;i+=st)d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(Q[i]).toFixed(1);const z=x(Q.length-1).toFixed(1);d+=`L${z} ${y(Q[Q.length-1]).toFixed(1)}`;return `${k<4&&L.length==1||k>3?`<path d="${d}L${z} ${p}H${p}z" fill="${c}" opacity=".2"/>`:''}<path d="${d}" fill="none" stroke="${c}" stroke-width="${k}" stroke-linejoin="round"/>`}).join('');
+const draw=()=>{drawMap();drawPan();drawCurve()};
+const work=()=>g.cr.some(c=>c.job<0)&&g.S.some((s,j)=>g.st[j]==1&&!g.cr.some(c=>c.job==j)&&g.cr.some(c=>c.job<0&&eta(g,c,j)<Infinity));
+function begin(){g=init(storm(no));play=false;sel=csel=-1;news={};over=false;line='';$('end').hidden=true;$('game').hidden=false;draw()}
+function dispatch(i,j){send(g,i,j);sel=csel=-1;line=`Crew ${i+1} is on the way.`+(work()?' There’s still a free crew.':'');draw();if(!work()&&g.t>0){play=true;drawPan()}}
+$('map').addEventListener('pointerdown',e=>{const b=e.target.closest('.job');if(b)tapJob(+b.dataset.j)});$('jb').addEventListener('keydown',e=>{const b=e.target.closest('.job');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tapJob(+b.dataset.j)}});
+let was=false;function tapJob(j){if(play)was=true;if(csel>=0&&eta(g,g.cr[csel],j)<Infinity)return dispatch(csel,j);sel=sel==j?-1:j;play=sel<0&&was&&!work();if(play)was=false;draw()}
+$('cr').addEventListener('click',e=>{if(!e.detail)crew(e)});$('cr').addEventListener('pointerdown',e=>crew(e));
+function crew(e){const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(sel>=0)return dispatch(i,sel);csel=csel==i?-1:i;play=false;draw()};
+$('pp').onclick=()=>{play=!play;sel=csel=-1;draw()};$('sp').onclick=()=>{spd=spd==1?2:spd==2?4:1;$('sp').textContent=spd+'×'};
+addEventListener('keydown',e=>{if(e.key==' '&&!$('game').hidden&&!e.target.closest('button,.job,dialog')){e.preventDefault();$('pp').click()}});
+function tick(){const ev=step(g);let stop=false;for(const[k,j]of ev){const s=g.S[j];if(k=='shut'){line=`${KIND[s.k][0]} on ${rn(s.e)}.`;news[j]=g.t+1.2;if(work())stop=true}else if(k=='site')line=`On site at the ${KIND[s.k][0].toLowerCase()}: ${rg(g,j)}.`;else{line=`${rn(s.e)} is open again.`;if(work())stop=true}}
+ if(stop){play=false;line+=' A crew is free.'}if(g.t>=END-1e-9){play=false;over=true;finish()}}
+function loop(n){const d=Math.min(.1,(n-last)/1000);last=n;if(play&&!over){acc+=d*spd/2.1;let c=0;while(acc>=DT&&play&&c++<12){acc-=DT;tick()}if(!over)draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function finish(){const R=Object.keys(RULE).map(k=>({n:RULE[k][0],g:run(init(g.S),k)})),me=g.loss,beat=R.filter(r=>me<r.g.loss-.005).length,w=regret(g.log),mx=Math.max(me,...R.map(r=>r.g.loss)),lo=Math.min(...g.Q,...R.flatMap(r=>r.g.Q)),ax=Math.min(1,1-lo+.06);
+ const f=h=>`${h|0} h ${String(Math.round((h%1)*60)%60).padStart(2,'0')} min`;let best=null;try{const B=JSON.parse(localStorage.roadBest||'{}');best=B[no];if(!best||me<best){B[no]=me;localStorage.roadBest=JSON.stringify(B)}}catch(e){}
+ $('game').hidden=true;$('end').hidden=false;$('end').innerHTML=`<h1>${beat==3?'You beat every rule.':beat==0?'The simple rules won this one.':`You beat ${beat} of the 3 rules.`}</h1><p style="max-width:38em">Over 48 hours you lost the equivalent of <b>${f(me)}</b> with every town cut off. That’s the shaded area above your curve.${best?` Your best on this storm was ${f(Math.min(best,me))}.`:''}</p><div id="big" role="img" aria-label="Service over time for you and the three rules"><svg></svg></div>
+ <h2>The same storm, four dispatchers</h2><div class="bars">${[{n:'You',g,me:1},...R].sort((a,b)=>a.g.loss-b.g.loss).map(r=>`<div class="${r.me?'me':''}"><span>${r.me?'<b>You</b>':r.n}</span><span>${f(r.g.loss)}</span><i><b style="width:${100*r.g.loss/mx}%"></b></i></div>`).join('')}</div>
+ <h2>The call that cost you most</h2><p style="max-width:38em">${w?`${clock(w.t)}: crew ${w.i+1} went to the ${KIND[g.S[w.j].k][0].toLowerCase()} on ${rn(g.S[w.j].e)}. Sending it to the ${KIND[g.S[w.k].k][0].toLowerCase()} on ${rn(g.S[w.k].e)} would have saved about ${f(w.d)}. That’s with perfect hindsight, and with everything after it left to the “hurts towns most” rule, so take it as a shrug, not a scolding.`:'Nothing stands out. With perfect hindsight, no single different dispatch would have clearly helped.'}</p>
+ <div class="row"><button class="btn" id="rt">Same storm again</button><button class="btn q" id="nw">Next storm</button></div>
+ <p class="fine" style="margin-top:26px;max-width:42em">Service is each town’s usual travel time to Vancouver divided by its travel time now, weighted by town size, and zero when it’s cut off. All four dispatchers faced identical closures and clearance times. A crew already on a stretch when it closes is allowed to finish the drive. This was storm ${no}.</p>`;
+ const s=$('big').firstChild,D=()=>{const W=s.clientWidth,H=290,n=['#8fb7c0','#ff9d84','#8fd8ff'];s.innerHTML=[0,.25,.5,.75,1].filter(q=>1-q<=ax).map(q=>{const y=24+(H-48)*(1-q)/ax;return `<path d="M24 ${y}H${W-24}" stroke="#2f6072"/><text x="24" y="${y-5}" font-size="13" fill="#a9c9d0">${q*100}%</text>`}).join('')+curve([...R.map((r,i)=>[r.g.Q,n[i],1.8]),[g.Q,'#ffe45c',4]],W,H,24,ax)+[12,24,36].map(h=>`<text x="${24+(W-48)*h/END}" y="${H-3}" font-size="13" fill="#a9c9d0" text-anchor="middle">${clock(h)}</text>`).join('')};D();const ro=new ResizeObserver(D);ro.observe($('big'));
+ document.querySelectorAll('.bars div').forEach(d=>{const i=R.findIndex(r=>r.n==d.firstChild.textContent);if(i>=0)d.querySelector('i b').style.background=['#8fb7c0','#ff9d84','#8fd8ff'][i]});
+ $('rt').onclick=begin;$('nw').onclick=()=>{no++;try{localStorage.roadStorm=no}catch(e){}begin()};scrollTo(0,0)}
+begin();$('intro').showModal();$('go').onclick=()=>{$('intro').close();play=true;draw()};
+new ResizeObserver(()=>g&&!over&&drawCurve()).observe($('cv'));
+}</script></body></html>
