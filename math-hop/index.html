@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Hop – Add &amp; Subtract</title>
+<meta name="description" content="Practise adding and taking away in your head, with hints that hop along a number line.">
+<meta property="og:title" content="Math Hop"><meta property="og:description" content="Practise adding and taking away in your head, with hints that hop along a number line."><meta property="og:image" content="https://bymujeeb.github.io/img/math-hop.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ec; --ink:#2b2d42; --muted:#6b6f85; --card:#ffffff;
+  --green:#2bb673; --green-d:#1e8e59; --orange:#ff8c42; --orange-d:#e06a1b;
+  --blue:#4a7bf7; --blue-d:#2f5ed8; --yellow:#ffd23f; --pink:#ff5d8f; --line:#e7dfd0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none}
+button:focus-visible{outline:5px solid var(--blue);outline-offset:3px}
+body.remote button:focus{outline:6px solid #ff5d8f;outline-offset:4px;transform:scale(1.06);z-index:2;position:relative}
+#app{max-width:1100px;margin:0 auto;padding:18px 18px 40px;min-height:100%}
+.screen{display:none}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* start */
+.homelink{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--blue-d);font-size:18px;font-weight:600}
+.homelink:focus-visible{outline:4px solid var(--blue);outline-offset:2px;border-radius:8px}
+h1{font-size:clamp(40px,6vw,64px);margin:6px 0 0;text-align:center;letter-spacing:.5px}
+h1 .frog{display:inline-block;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
+.sub{text-align:center;color:var(--muted);font-size:20px;margin:4px 0 22px}
+h2{font-size:24px;margin:22px 0 10px;text-align:center}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lvl{background:var(--card);border-radius:22px;padding:18px 10px;box-shadow:0 5px 0 var(--line);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.lvl .big{font-size:30px;font-weight:600;color:var(--blue)}
+.lvl b{font-size:22px}
+.lvl small{font-size:15px;color:var(--muted)}
+.lvl.sel{border-color:var(--blue);background:#eef3ff}
+.ops{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.op{background:var(--card);border-radius:18px;padding:14px 22px;font-size:22px;box-shadow:0 5px 0 var(--line);border:3px solid transparent;color:var(--ink)}
+.op.sel{border-color:var(--green);background:#eafaf2}
+.primary{display:block;margin:28px auto 0;background:var(--green);color:#fff;font-size:28px;font-weight:600;padding:14px 46px;border-radius:999px;box-shadow:0 6px 0 var(--green-d)}
+.primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.hidden{display:none !important}
+
+/* play */
+.topbar{display:flex;align-items:center;gap:12px}
+.small{background:var(--card);border-radius:14px;font-size:24px;padding:6px 12px;box-shadow:0 4px 0 var(--line)}
+#dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;background:#eee6d6;display:grid;place-items:center;font-size:18px}
+.dot.now{background:var(--yellow);transform:scale(1.12)}
+#streak{min-width:110px;text-align:right;font-size:20px;font-weight:600;color:var(--orange-d)}
+.problem{text-align:center;font-size:clamp(48px,9vw,96px);font-weight:600;margin:18px 0 4px;white-space:nowrap}
+.problem .opsign{color:var(--orange)}
+.ansbox{display:inline-block;min-width:1.6em;padding:0 .2em;border-bottom:6px solid var(--blue);color:var(--blue);min-height:1em;vertical-align:bottom}
+.ansbox.shake{animation:shake .4s}
+.ansbox.right{color:var(--green);border-color:var(--green)}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#feedback{text-align:center;font-size:26px;min-height:40px;margin:4px 0 10px;font-weight:500}
+.good{color:var(--green-d)} .bad{color:var(--orange-d)}
+.main{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:22px;align-items:start}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{background:var(--card);font-size:34px;font-weight:600;height:72px;border-radius:18px;box-shadow:0 5px 0 var(--line);color:var(--ink)}
+.key:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.key.del{color:var(--orange-d)}
+.key.ok{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--green-d)}
+.helpcol{display:flex;flex-direction:column;gap:12px}
+#helpBtn{background:var(--yellow);font-size:24px;font-weight:600;padding:14px;border-radius:18px;box-shadow:0 5px 0 #d9ae1d;color:var(--ink)}
+.help{background:var(--card);border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 var(--line)}
+.help h3{margin:0 0 4px;font-size:26px;color:var(--blue-d)}
+.help .tip{background:#fff3cf;border-radius:12px;padding:6px 12px;font-size:18px;margin:6px 0}
+.help p{font-size:20px;margin:6px 0 4px;line-height:1.35}
+#nl{width:100%;height:auto;display:block;margin:4px 0}
+#hSteps{font-size:24px;margin:6px 0;padding-left:30px}
+#hSteps li{margin:6px 0;animation:fade .3s ease}
+#hSteps em{font-size:17px;color:var(--muted);font-style:normal}
+#hSteps .q{color:var(--pink);font-weight:700}
+#hNext{background:var(--blue);color:#fff;font-size:21px;font-weight:600;padding:10px 20px;border-radius:14px;box-shadow:0 4px 0 var(--blue-d)}
+.finish{font-size:19px;color:var(--green-d);font-weight:500;margin:6px 0 0}
+#nextQ{margin-top:16px}
+
+/* end */
+.endbox{text-align:center;background:var(--card);border-radius:28px;padding:26px;box-shadow:0 6px 0 var(--line);max-width:640px;margin:30px auto 0}
+.endbox .bigmsg{font-size:44px;font-weight:700;margin:4px 0}
+.tally{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:22px;margin:14px 0}
+.tally div{background:var(--bg);border-radius:16px;padding:10px 16px}
+.tally b{font-size:30px;display:block}
+.endbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.endbtns .primary{margin:16px 0 0}
+.secondary{background:var(--blue) !important;box-shadow:0 6px 0 var(--blue-d) !important}
+.legend{color:var(--muted);font-size:16px;margin-top:14px}
+@media (max-width:720px){
+  .levels{grid-template-columns:1fr}
+  .main{grid-template-columns:1fr}
+  .key{height:60px}
+  .problem{font-size:clamp(30px,10.4vw,72px)}
+  .topbar{flex-wrap:wrap}
+  #dots{flex-wrap:nowrap;gap:3px}
+  .dot{width:auto;flex:0 1 28px;height:auto;aspect-ratio:1;font-size:14px}
+  #streak{flex-basis:100%;text-align:center;min-height:26px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="start" class="screen active">
+    <a class="homelink" href="../">Home</a>
+    <h1>Math Hop <span class="frog">🐸</span></h1>
+    <div class="sub">Add and take away in your head</div>
+    <h2>Pick a level</h2>
+    <div class="levels">
+      <button class="lvl" data-level="1"><span class="big">7 + 5</span><b>Ones</b><small>Single digits, answers up to 18</small></button>
+      <button class="lvl" data-level="2"><span class="big">27 + 6</span><b>Tens &amp; ones</b><small>Numbers up to 100</small></button>
+      <button class="lvl" data-level="3"><span class="big">145 + 38</span><b>Hundreds</b><small>Numbers up to 999</small></button>
+    </div>
+    <h2>Pick a game</h2>
+    <div class="ops">
+      <button class="op" data-op="+">➕ Adding</button>
+      <button class="op" data-op="-">➖ Taking away</button>
+      <button class="op" data-op="mix">🔀 Both</button>
+    </div>
+    <button id="go" class="primary">Start! ▶</button>
+  </section>
+
+  <section id="play" class="screen">
+    <div class="topbar">
+      <button id="home" class="small" title="Home">🏠</button>
+      <div id="dots"></div>
+      <div id="streak"></div>
+    </div>
+    <div class="problem"><span id="pa"></span> <span id="pop" class="opsign"></span> <span id="pb"></span> = <span id="ans" class="ansbox"></span></div>
+    <div id="feedback"></div>
+    <div class="main">
+      <div>
+        <div class="keypad" id="keypad"></div>
+        <button id="nextQ" class="primary hidden">Next ▶</button>
+      </div>
+      <div class="helpcol">
+        <button id="helpBtn">💡 Help me think</button>
+        <div id="help" class="help hidden">
+          <h3 id="hTitle"></h3>
+          <div id="hTip" class="tip hidden"></div>
+          <p id="hIntro"></p>
+          <svg id="nl" viewBox="0 0 640 178"></svg>
+          <ol id="hSteps"></ol>
+          <button id="hNext">Show first step ▶</button>
+          <div id="hDone" class="finish hidden">Now you finish it! Type your answer. ✏️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="endbox">
+      <div id="endEmoji" style="font-size:64px">🏆</div>
+      <div class="bigmsg" id="endMsg">Great job!</div>
+      <div class="tally" id="tally"></div>
+      <div class="endbtns">
+        <button id="again" class="primary">Play again ▶</button>
+        <button id="change" class="primary secondary">Change level</button>
+      </div>
+      <div class="legend">⭐ first try · ✅ got it after another try · 💡 used help · 🔁 shown the answer</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const ROUND = 10;
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem('mathhop_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('mathhop_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const S = { level: store.get('level',1), op: store.get('op','+'), i:0, results:[], cur:null, typed:'', wrong:0,
+            helpUsed:false, revealed:0, answered:false, gaveUp:false, streak:0, lastKey:'' };
+
+/* ---------- sound ---------- */
+let actx = null;
+function tone(freqs, dur){
+  dur = dur || 0.11;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    freqs.forEach((f,i)=>{
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t+i*dur);
+      g.gain.exponentialRampToValueAtTime(0.18, t+i*dur+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+(i+1)*dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t+i*dur); o.stop(t+(i+1)*dur+0.03);
+    });
+  }catch(e){}
+}
+
+/* ---------- problems ---------- */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function makeOne(level, op){
+  let a, b, kind;
+  if(level === 1){
+    if(op === '+'){ a = rnd(1,9); b = rnd(1,9); }
+    else { const x = rnd(1,9), y = rnd(1,9); a = x + y; b = pick([x,y]); }
+  } else if(level === 2){
+    kind = pick(['2d1d','2d1d','2d1d','tens','2dtens']);
+    if(op === '+'){
+      if(kind === '2d1d'){ b = rnd(2,9); a = rnd(11, 99 - b); }
+      else if(kind === 'tens'){ a = rnd(1,8)*10; b = rnd(1, 9 - a/10)*10; }
+      else { a = rnd(11,79); b = rnd(1, Math.floor((99-a)/10))*10; }
+    } else {
+      if(kind === '2d1d'){ a = rnd(12,99); b = rnd(2,9); }
+      else if(kind === 'tens'){ a = rnd(2,10)*10; b = rnd(1, a/10 - 1)*10; }
+      else { a = rnd(21,99); b = rnd(1, Math.floor(a/10) - 1)*10; }
+    }
+  } else {
+    kind = pick(['2d2d','2d2d','3d2d','3d2d','3d1d','hund']);
+    if(op === '+'){
+      if(kind === '2d2d'){ a = rnd(12,89); b = rnd(11,89); }
+      else if(kind === '3d2d'){ a = rnd(101,880); b = rnd(11,99); }
+      else if(kind === '3d1d'){ a = rnd(101,989); b = rnd(3,9); }
+      else { a = rnd(101,699); b = rnd(1,3)*100; }
+    } else {
+      if(kind === '2d2d'){ a = rnd(30,99); b = rnd(11, a-5); }
+      else if(kind === '3d2d'){ a = rnd(110,999); b = rnd(11,99); }
+      else if(kind === '3d1d'){ a = rnd(101,999); b = rnd(3,9); }
+      else { a = rnd(200,999); b = rnd(1, Math.ceil(a/100) - 1)*100; }
+    }
+  }
+  return { a, b, op, ans: op === '+' ? a + b : a - b };
+}
+function makeProblem(){
+  for(let t=0; t<30; t++){
+    const op = S.op === 'mix' ? pick(['+','-']) : S.op;
+    const p = makeOne(S.level, op);
+    const key = p.a + p.op + p.b;
+    if(key !== S.lastKey && p.ans >= 0){ S.lastKey = key; return p; }
+  }
+  return makeOne(S.level, '+');
+}
+
+/* ---------- strategies ---------- */
+const J = (from, n, note) => ({ from, to: from + n, n, note });
+function parts(y){
+  const h = Math.floor(y/100)*100, t = Math.floor(y%100/10)*10, o = y%10;
+  return [h,t,o].filter(v=>v).join(' + ');
+}
+function partsWords(y){
+  const h = Math.floor(y/100), t = Math.floor(y%100/10), o = y%10, w = [];
+  if(h) w.push(h + (h===1?' hundred':' hundreds'));
+  if(t) w.push(t + (t===1?' ten':' tens'));
+  if(o) w.push(o + (o===1?' one':' ones'));
+  return w.length > 1 ? w.slice(0,-1).join(', ') + ' and ' + w[w.length-1] : w[0];
+}
+function placeJumpsAdd(x, y){
+  const out = []; let c = x;
+  const h = Math.floor(y/100)*100, t = Math.floor(y%100/10)*10, o = y%10;
+  if(h){ out.push(J(c,h)); c += h; }
+  if(t){ out.push(J(c,t)); c += t; }
+  if(o){
+    const need = (10 - c%10) % 10;
+    if(need && o > need){ out.push(J(c,need,'make a ten')); c += need; out.push(J(c,o-need)); }
+    else out.push(J(c,o));
+  }
+  return out;
+}
+function placeJumpsSub(x, y){
+  const out = []; let c = x;
+  const h = Math.floor(y/100)*100, t = Math.floor(y%100/10)*10, o = y%10;
+  if(h){ out.push(J(c,-h)); c -= h; }
+  if(t){ out.push(J(c,-t)); c -= t; }
+  if(o){
+    const back = c%10;
+    if(back && o > back){ out.push(J(c,-back,'back to a ten')); c -= back; out.push(J(c,-(o-back))); }
+    else out.push(J(c,-o));
+  }
+  return out;
+}
+function repeatJumps(start, size, count){
+  const out = []; let c = start;
+  for(let k=0;k<count;k++){ out.push(J(c,size)); c += size; }
+  return out;
+}
+
+function strategyAdd(a, b){
+  const x = Math.max(a,b), y = Math.min(a,b);
+  const tip = a < b ? `Switch them! ${a} + ${b} is the same as ${x} + ${y}. Start with the bigger number.` : '';
+  const need = (10 - x%10) % 10;
+  let s;
+  if(y <= 3){
+    s = { title:'Count on', intro:`Start at ${x} in your head and count on ${y} more.`, jumps: repeatJumps(x,1,y) };
+  } else if(x === y && x <= 10){
+    s = { title:'A double!', intro:`${x} + ${x} is a double. Doubles are great to know by heart. Can't remember it? Make a ten first:`, jumps: placeJumpsAdd(x,y) };
+  } else if(x - y === 1 && y <= 10){
+    s = { title:'Near double', intro:`${x} is just ${y} + 1. So use the double ${y} + ${y}, then add 1 more.`, jumps:[ J(y,y,'double!'), J(2*y,1) ] };
+  } else if(y % 10 === 9 && y < 100){
+    const r = y + 1;
+    s = { title:'Round up the 9', intro:`${y} is almost ${r}. Add ${r} (easy!), then take 1 away because you added 1 too many.`, jumps:[ J(x,r), J(x+r,-1,'fix the extra 1') ] };
+  } else if(y % 100 === 0){
+    const k = y/100;
+    s = { title:'Count by hundreds', intro:`${y} is ${k} hundred${k>1?'s':''}. Only the hundreds digit changes. Jump ${k} hundred${k>1?'s':''} from ${x}.`, jumps: repeatJumps(x,100,k) };
+  } else if(y % 10 === 0){
+    const k = y/10;
+    s = k <= 5
+      ? { title:'Count by tens', intro:`${y} is ${k} ten${k>1?'s':''}. Jump by tens: ${x}, ${x+10}, … The ones digit stays the same!`, jumps: repeatJumps(x,10,k) }
+      : { title:'Add the tens', intro:`${y} is ${k} tens. Add ${k} tens to ${x}. The ones digit stays the same!`, jumps:[ J(x,y) ] };
+  } else if(y < 10){
+    if(need === y){
+      s = { title:'Ten friends', intro:`${x%10} and ${y} are ten friends: together they make 10! So ${x} + ${y} lands on a round number.`, jumps:[ J(x,y) ] };
+    } else if(need && y > need){
+      s = { title:'Make a ten', intro:`Break ${y} into ${need} and ${y-need}. First ${x} + ${need} gets to the round number ${x+need}. Then add the rest.`, jumps: placeJumpsAdd(x,y) };
+    } else if(x < 10){
+      s = { title:'Count on', intro:`Start at ${x} and count on ${y} more.`, jumps: repeatJumps(x,1,y) };
+    } else {
+      s = { title:'Just the ones', intro:`The tens stay the same. Only the ones change: think ${x%10} + ${y}.`, jumps:[ J(x,y) ] };
+    }
+  } else {
+    s = { title:'Break it apart', intro:`Break ${y} into ${partsWords(y)} (${parts(y)}). Keep ${x} whole and add one part at a time.`, jumps: placeJumpsAdd(x,y) };
+  }
+  s.tip = tip;
+  return s;
+}
+
+function strategySub(a, b){
+  const d = a - b;
+  let s;
+  if(b <= 3){
+    s = { title:'Count back', intro:`Start at ${a} and count back ${b}.`, jumps: repeatJumps(a,-1,b) };
+  } else if(a < 10){
+    s = { title:'Think addition', intro:`Think: ${b} + ? = ${a}. Count up from ${b} to ${a}. How many hops?`, jumps: repeatJumps(b,1,d), countUp:true };
+  } else if(b >= 5 && d <= b && d <= 20 && Math.floor(a/10) !== Math.floor(b/10) && countUpJumps(a,b).length >= 2){
+    s = { title:'Count up', intro:`${b} and ${a} are close together! Think: ${b} + ? = ${a}. Hop from ${b} up to ${a}, then add up the hops.`, jumps: countUpJumps(a,b), countUp:true };
+  } else if(b % 10 === 9 && b < 100){
+    const r = b + 1;
+    s = { title:'Round up the 9', intro:`${b} is almost ${r}. Take away ${r} (easy!), then add 1 back because you took away 1 too many.`, jumps:[ J(a,-r), J(a-r,1,'give back the extra 1') ] };
+  } else if(b % 100 === 0){
+    const k = b/100;
+    s = { title:'Count back hundreds', intro:`${b} is ${k} hundred${k>1?'s':''}. Only the hundreds digit changes. Jump back ${k} hundred${k>1?'s':''}.`, jumps: k <= 5 ? repeatJumps(a,-100,k) : [J(a,-b)] };
+  } else if(b % 10 === 0){
+    const k = b/10;
+    s = k <= 5
+      ? { title:'Count back by tens', intro:`${b} is ${k} ten${k>1?'s':''}. Jump back by tens: ${a}, ${a-10}, … The ones digit stays the same!`, jumps: repeatJumps(a,-10,k) }
+      : { title:'Take away the tens', intro:`${b} is ${k} tens. Take ${k} tens away from ${a}. The ones digit stays the same!`, jumps:[ J(a,-b) ] };
+  } else if(b < 10){
+    const back = a % 10;
+    if(back === 0){
+      s = { title:'From a round number', intro:`${a} is a round number. Going back ${b} from a ten: think 10 − ${b} = ${10-b}, so you land on something ending in ${10-b}.`, jumps:[ J(a,-b) ] };
+    } else if(back === b){
+      s = { title:'Back to a ten', intro:`${a} has ${back} ones, and you take away ${b}. All the ones go away, so you land on a round number!`, jumps:[ J(a,-b) ] };
+    } else if(b > back){
+      s = { title:'Back to a ten', intro:`Break ${b} into ${back} and ${b-back}. First ${a} − ${back} takes you back to the round number ${a-back}. Then take away the rest.`, jumps: placeJumpsSub(a,b) };
+    } else {
+      s = { title:'Just the ones', intro:`The tens stay the same. Only the ones change: think ${back} − ${b}.`, jumps:[ J(a,-b) ] };
+    }
+  } else {
+    s = { title:'Break it apart', intro:`Break ${b} into ${partsWords(b)} (${parts(b)}). Keep ${a} whole and take away one part at a time.`, jumps: placeJumpsSub(a,b) };
+  }
+  s.tip = '';
+  return s;
+}
+function countUpJumps(a, b){
+  const out = []; let c = b;
+  if(c % 10){ const n = Math.min(10 - c%10, a - c); out.push(J(c,n)); c += n; }
+  let rest = a - c;
+  if(rest >= 10){ const t = Math.floor(rest/10)*10; out.push(J(c,t)); c += t; rest = a - c; }
+  if(rest > 0) out.push(J(c,rest));
+  return out;
+}
+function strategy(p){ return p.op === '+' ? strategyAdd(p.a,p.b) : strategySub(p.a,p.b); }
+
+/* ---------- number line ---------- */
+function drawLine(s, upto, showAns){
+  const svg = $('#nl');
+  const W = 640, base = 118, pad = 36;
+  const vals = [s.jumps[0].from];
+  s.jumps.forEach(j => vals.push(j.to));
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if(max === min){ max += 1; }
+  const X = v => pad + (v - min) / (max - min) * (W - 2*pad);
+  let html = `<line x1="${pad-18}" y1="${base}" x2="${W-pad+18}" y2="${base}" stroke="#c9bfae" stroke-width="4" stroke-linecap="round"/>`;
+  const shown = [{ v: s.jumps[0].from, unknown:false }];
+  for(let i=0;i<upto && i<s.jumps.length;i++){
+    const j = s.jumps[i];
+    const last = i === s.jumps.length - 1;
+    shown.push({ v: j.to, unknown: last && !s.countUp && !showAns });
+  }
+  // arcs
+  for(let i=0;i<upto && i<s.jumps.length;i++){
+    const j = s.jumps[i];
+    const x1 = X(j.from), x2 = X(j.to), dx = Math.abs(x2-x1);
+    const h = Math.max(26, Math.min(72, dx*0.55));
+    const mid = (x1+x2)/2;
+    const col = j.n >= 0 ? '#2bb673' : '#ff8c42';
+    html += `<path d="M ${x1} ${base-6} Q ${mid} ${base-6-2*h} ${x2} ${base-6}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+    const ah = j.to > j.from ? -1 : 1;
+    html += `<path d="M ${x2+ah*9} ${base-16} L ${x2} ${base-6} L ${x2+ah*11} ${base-6}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const lab = (j.n >= 0 ? '+' : '−') + Math.abs(j.n);
+    html += `<text x="${mid}" y="${base-6-h-8}" text-anchor="middle" font-size="20" font-weight="600" fill="${col}">${lab}</text>`;
+  }
+  // ticks + labels (stagger when close)
+  shown.sort((p,q)=>p.v-q.v);
+  let lastX = -999, lastRow = 0;
+  shown.forEach(pt => {
+    const x = X(pt.v);
+    const row = (x - lastX < 40) ? 1 - lastRow : 0;
+    lastX = x; lastRow = row;
+    html += `<circle cx="${x}" cy="${base}" r="7" fill="${pt.unknown ? '#ff5d8f' : '#2b2d42'}"/>`;
+    html += `<text x="${x}" y="${base+30+row*20}" text-anchor="middle" font-size="20" font-weight="600" fill="${pt.unknown ? '#ff5d8f' : '#2b2d42'}">${pt.unknown ? '?' : pt.v}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+/* ---------- help panel ---------- */
+function stepsTotal(s){ return s.jumps.length + (s.countUp ? 1 : 0); }
+function renderHelp(showAns){
+  const p = S.cur, s = p.strategy;
+  $('#hTitle').textContent = '💡 ' + s.title;
+  $('#hTip').textContent = s.tip;
+  $('#hTip').classList.toggle('hidden', !s.tip);
+  $('#hIntro').textContent = s.intro;
+  const total = stepsTotal(s);
+  const upto = Math.min(S.revealed, s.jumps.length);
+  drawLine(s, upto, showAns);
+  let li = '';
+  for(let i=0;i<upto;i++){
+    const j = s.jumps[i];
+    const last = i === s.jumps.length - 1;
+    const sign = j.n >= 0 ? '+' : '−';
+    const res = (last && !s.countUp && !showAns) ? '<span class="q">?</span>' : j.to;
+    li += `<li>${j.from} ${sign} ${Math.abs(j.n)} = ${res}${j.note ? ` <em>(${j.note})</em>` : ''}</li>`;
+  }
+  if(s.countUp && S.revealed > s.jumps.length){
+    const hops = s.jumps.map(j=>j.n);
+    li += `<li>Add up the hops: ${hops.join(' + ')} = ${showAns ? p.ans : '<span class="q">?</span>'}</li>`;
+  }
+  $('#hSteps').innerHTML = li;
+  const done = S.revealed >= total;
+  $('#hNext').classList.toggle('hidden', done || showAns);
+  $('#hNext').textContent = S.revealed === 0 ? 'Show first step ▶' : 'Next step ▶';
+  $('#hDone').classList.toggle('hidden', !done || showAns || S.answered);
+}
+function openHelp(){
+  if(S.answered) return;
+  S.helpUsed = true;
+  $('#help').classList.remove('hidden');
+  $('#helpBtn').classList.add('hidden');
+  renderHelp(false);
+  tone([523,659]);
+}
+
+/* ---------- game flow ---------- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  $('#'+id).classList.add('active');
+  if(id === 'start') focusEl(document.querySelector('.lvl.sel') || document.querySelector('.lvl'));
+}
+function focusEl(el){ if(el && document.body.classList.contains('remote')){ try{ el.focus({preventScroll:false}); }catch(e){} } }
+
+/* ---------- TV remote: arrow-key navigation between buttons ---------- */
+function visibleButtons(){
+  const scr = document.querySelector('.screen.active');
+  return [...scr.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled);
+}
+function moveFocus(dir){
+  const btns = visibleButtons(); if(!btns.length) return;
+  const cur = document.activeElement;
+  if(!btns.includes(cur)){ (btns.find(b=>b.classList.contains('sel')) || btns[0]).focus(); return; }
+  const r = cur.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  let best = null, bestScore = Infinity;
+  btns.forEach(b => {
+    if(b === cur) return;
+    const q = b.getBoundingClientRect(), x = q.left + q.width/2, y = q.top + q.height/2;
+    const dx = x - cx, dy = y - cy;
+    let main, side;
+    if(dir === 'ArrowRight'){ if(dx <= 4) return; main = dx; side = Math.abs(dy); }
+    else if(dir === 'ArrowLeft'){ if(dx >= -4) return; main = -dx; side = Math.abs(dy); }
+    else if(dir === 'ArrowDown'){ if(dy <= 4) return; main = dy; side = Math.abs(dx); }
+    else { if(dy >= -4) return; main = -dy; side = Math.abs(dx); }
+    const score = main + side * 2.5;
+    if(score < bestScore){ bestScore = score; best = b; }
+  });
+  if(best){ best.focus(); best.scrollIntoView({block:'nearest'}); }
+}
+// Back button on the remote (called by the Android app). Returns true if handled.
+window.mathHopBack = function(){
+  if($('#start').classList.contains('active')) return false;
+  show('start'); return true;
+};
+function startRound(){
+  S.i = 0; S.results = []; S.streak = 0;
+  show('play');
+  nextProblem();
+}
+function nextProblem(){
+  if(S.i >= ROUND){ return endRound(); }
+  const p = makeProblem();
+  p.strategy = strategy(p);
+  S.cur = p; S.typed = ''; S.wrong = 0; S.helpUsed = false; S.revealed = 0; S.answered = false; S.gaveUp = false;
+  $('#pa').textContent = p.a;
+  $('#pop').textContent = p.op === '+' ? '+' : '−';
+  $('#pb').textContent = p.b;
+  $('#ans').className = 'ansbox';
+  $('#feedback').textContent = ''; $('#feedback').className = '';
+  $('#help').classList.add('hidden');
+  $('#helpBtn').classList.remove('hidden');
+  $('#nextQ').classList.add('hidden');
+  renderAns(); renderDots();
+}
+function renderAns(){ $('#ans').textContent = S.typed || ' '; }
+function renderDots(){
+  let h = '';
+  for(let k=0;k<ROUND;k++){
+    const r = S.results[k];
+    h += `<div class="dot ${k===S.i && !S.answered ? 'now' : ''}">${r || ''}</div>`;
+  }
+  $('#dots').innerHTML = h;
+  $('#streak').textContent = S.streak >= 2 ? `🔥 ${S.streak} in a row` : '';
+}
+function press(k){
+  if(S.answered) return;
+  if(k === 'del'){ S.typed = S.typed.slice(0,-1); }
+  else if(k === 'ok'){ return check(); }
+  else if(S.typed.length < 4){ S.typed = (S.typed === '0' ? '' : S.typed) + k; }
+  tone([440],0.05);
+  renderAns();
+}
+const praise = ['🎉 Yes!','🌟 Awesome!','🙌 You got it!','🐸 Hop-tastic!','💪 Great thinking!','✨ Super!'];
+function check(){
+  if(S.answered || S.typed === '') return;
+  const p = S.cur, val = parseInt(S.typed,10);
+  const fb = $('#feedback');
+  if(val === p.ans){
+    S.answered = true;
+    const mark = S.helpUsed ? '💡' : (S.wrong === 0 ? '⭐' : '✅');
+    S.results[S.i] = mark;
+    S.streak = S.helpUsed ? 0 : S.streak + 1;
+    $('#ans').classList.add('right');
+    fb.className = 'good';
+    fb.textContent = `${pick(praise)} ${p.a} ${p.op==='+'?'+':'−'} ${p.b} = ${p.ans}`;
+    tone([523,659,784,1046],0.1);
+    if(!$('#help').classList.contains('hidden')){ S.revealed = stepsTotal(p.strategy); renderHelp(true); }
+    finishQ();
+  } else {
+    S.wrong++;
+    const box = $('#ans'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    tone([300,240],0.12);
+    S.streak = 0;
+    if(S.wrong >= 3){
+      S.answered = true; S.gaveUp = true;
+      S.results[S.i] = '🔁';
+      S.typed = String(p.ans); renderAns();
+      fb.className = 'bad';
+      fb.textContent = `The answer is ${p.ans}. Here's a way to think about it:`;
+      S.helpUsed = true;
+      $('#help').classList.remove('hidden'); $('#helpBtn').classList.add('hidden');
+      S.revealed = stepsTotal(p.strategy); renderHelp(true);
+      finishQ();
+    } else {
+      fb.className = 'bad';
+      if(S.wrong === 2 && $('#help').classList.contains('hidden')){
+        fb.textContent = 'Not quite. Let’s use a strategy! 💡';
+        openHelp();
+      } else {
+        fb.textContent = S.wrong === 1 ? 'Not quite. Try again! 🙂' : 'So close! One more try.';
+      }
+      S.typed = ''; setTimeout(renderAns, 400);
+    }
+  }
+}
+function finishQ(){
+  renderDots();
+  const n = $('#nextQ');
+  n.textContent = S.i + 1 >= ROUND ? 'See my stars ▶' : 'Next ▶';
+  n.classList.remove('hidden');
+  try{ n.focus({preventScroll:true}); }catch(e){}
+}
+function endRound(){
+  const c = m => S.results.filter(r=>r===m).length;
+  const stars = c('⭐'), checks = c('✅'), bulbs = c('💡'), redo = c('🔁');
+  const solo = stars + checks;
+  $('#tally').innerHTML = `<div><b>⭐ ${stars}</b>first try</div><div><b>✅ ${checks}</b>another try</div><div><b>💡 ${bulbs}</b>with help</div><div><b>🔁 ${redo}</b>shown</div>`;
+  let msg, emo;
+  if(stars === ROUND){ msg = 'PERFECT!'; emo = '🏆'; }
+  else if(solo >= 8){ msg = 'Amazing work!'; emo = '🌟'; }
+  else if(solo >= 5){ msg = 'Great job!'; emo = '🎉'; }
+  else { msg = 'Good practice!'; emo = '💪'; }
+  if(solo >= 8 && S.level < 3) msg += ' Ready for the next level?';
+  $('#endMsg').textContent = msg; $('#endEmoji').textContent = emo;
+  show('end');
+  tone([523,659,784,1046,1318],0.12);
+  try{ $('#again').focus({preventScroll:true}); }catch(e){}
+}
+
+/* ---------- wiring ---------- */
+function selectSetup(){
+  document.querySelectorAll('.lvl').forEach(b=>b.classList.toggle('sel', +b.dataset.level === S.level));
+  document.querySelectorAll('.op').forEach(b=>b.classList.toggle('sel', b.dataset.op === S.op));
+}
+document.querySelectorAll('.lvl').forEach(b=>b.addEventListener('click',()=>{ S.level = +b.dataset.level; store.set('level',S.level); selectSetup(); tone([660],0.06); }));
+document.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{ S.op = b.dataset.op; store.set('op',S.op); selectSetup(); tone([660],0.06); }));
+selectSetup();
+$('#go').addEventListener('click', startRound);
+$('#again').addEventListener('click', startRound);
+$('#change').addEventListener('click', ()=>show('start'));
+$('#home').addEventListener('click', ()=>show('start'));
+$('#nextQ').addEventListener('click', ()=>{ S.i++; nextProblem(); });
+$('#helpBtn').addEventListener('click', openHelp);
+$('#hNext').addEventListener('click', ()=>{ S.revealed++; renderHelp(false); tone([587],0.07); });
+
+const keys = ['1','2','3','4','5','6','7','8','9','del','0','ok'];
+$('#keypad').innerHTML = keys.map(k=>{
+  const label = k==='del' ? '⌫' : k==='ok' ? '✔' : k;
+  const cls = k==='del' ? 'key del' : k==='ok' ? 'key ok' : 'key';
+  return `<button class="${cls}" data-k="${k}" aria-label="${k==='del'?'delete':k==='ok'?'check':k}">${label}</button>`;
+}).join('');
+$('#keypad').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  press(b.dataset.k);
+  if(e.detail > 0) b.blur(); // mouse/touch: don't keep focus, so Enter on a keyboard means "check"
+});
+
+if(/MathHopApp/.test(navigator.userAgent)) document.body.classList.add('remote');
+document.addEventListener('keydown', e=>{
+  if(e.key && e.key.indexOf('Arrow') === 0){
+    document.body.classList.add('remote');
+    e.preventDefault(); moveFocus(e.key); return;
+  }
+  if(e.key === 'Escape'){ window.mathHopBack(); return; }
+  const playing = $('#play').classList.contains('active');
+  const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+  if(e.key === 'Enter' && onButton) return; // remote/keyboard focus: let the focused button act
+  if(!playing){
+    if(e.key === 'Enter' && $('#start').classList.contains('active')){ e.preventDefault(); startRound(); }
+    return;
+  }
+  if(/^[0-9]$/.test(e.key)){ press(e.key); e.preventDefault(); }
+  else if(e.key === 'Backspace'){ press('del'); e.preventDefault(); }
+  else if(e.key === 'Enter'){
+    e.preventDefault();
+    if(S.answered){ S.i++; nextProblem(); } else check();
+  }
+  else if(e.key === 'h' || e.key === 'H' || e.key === '?'){ openHelp(); }
+});
+})();
+</script>
+<script data-goatcounter="https://bymujeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

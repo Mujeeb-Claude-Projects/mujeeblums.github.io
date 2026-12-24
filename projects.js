@@ -9,6 +9,7 @@ const PROJECTS = [
   { folder: 'moon-bakery', title: 'Moon bakery', about: 'Bake cakes for six moon creatures, or invent your own. No reading needed.', ages: [4, 6], kind: ['Game'] },
   { folder: 'wanted-one-illustrator', title: 'Wanted: one illustrator', about: 'A storybook with no pictures. Draw them, and your drawings come alive.', ages: [7, 10], kind: ['Story', 'Puzzle'] },
   { folder: 'who-stole-the-e', title: 'Who stole the letter E?', about: 'Every E has vanished, even from the story. Six puzzles bring them back.', ages: [7, 10], kind: ['Story', 'Puzzle'] },
+  { folder: 'math-hop', title: 'Math Hop', about: 'Add and take away in your head. Stuck? A hint hops along a number line, one step at a time.', ages: [7, 10], kind: ['Game'] },
   { folder: 'the-students-question', title: 'The student’s question', about: '1978. A student rings about your tower, and she may be right. Investigate, then decide who to tell.', ages: [14, 99], kind: ['Story', 'Puzzle'] },
   { folder: 'keep-the-road-open', title: 'Keep the road open', about: 'One storm, three road crews and BC’s highways. Can you beat the simple rules?', ages: [11, 99], kind: ['Game'] },
   { folder: 'the-sky-that-night', title: 'The sky that night', about: 'The real sky over any place, on any night you choose. Add a night that mattered, and make a poster of it.', ages: [11, 99], kind: ['Explore'] },
