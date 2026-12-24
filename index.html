@@ -32,7 +32,7 @@ footer{border-top:2px solid #eceaf2;color:var(--soft);font-size:15px;padding:20p
 <main class="in"><div id="filters"><div class="f" id="fa" role="group" aria-label="Filter by age"><span>Age</span></div><div class="f" id="fk" role="group" aria-label="Filter by type"><span>Type</span></div></div>
 <p id="n" role="status"></p><div id="list"></div><div id="none" hidden><p>Nothing here matches both yet.</p><button id="reset">Show everything</button></div>
 <noscript><p>This list needs JavaScript. You can also open a project directly, such as <a href="who-stole-the-e/">Who stole the letter E?</a></p></noscript></main>
-<footer><div class="in"><p>Free, with nothing to sign in to. What you type or finish stays in your own browser.</p></div></footer>
+<footer><div class="in"><p>Free, with nothing to sign in to. What you type or finish stays in your own browser. Visits to each page are counted anonymously, without cookies.</p></div></footer>
 <script>document.write(`<script src="projects.js?t=${Date.now()}"><\/script>`)</script>
 <script>{
 const $=i=>document.getElementById(i);
@@ -51,4 +51,5 @@ function show(){let n=0;const[,lo,hi]=AGES[a];PROJECTS.forEach((p,i)=>{const ok=
  ab.forEach((b,i)=>b.setAttribute('aria-pressed',i==a));kb.forEach((b,i)=>b.setAttribute('aria-pressed',KINDS[i]==k));
  $('n').textContent=n==PROJECTS.length?`${n} to try`:n?`${n} of ${PROJECTS.length}`:'';$('none').hidden=n>0;try{sessionStorage.filters=JSON.stringify({a,k})}catch(e){}}
 $('reset').onclick=()=>{a=0;k='All';show()};show();
-}</script></body></html>
+}</script><script data-goatcounter="https://bymujeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

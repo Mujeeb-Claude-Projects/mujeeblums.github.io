@@ -82,4 +82,5 @@ $('ad').onclick=async()=>{const t=$('qt').value.trim();if(!t){$('ms').textConten
  if(!db||!ok){mine.unshift(m);cache();list()}else if(!mine.some(x=>x.at==m.at)){mine.unshift(m);list()}$('qt').value='';$('ad').disabled=false;$('ms').textContent=ok&&db?'It’s on the tree.':'It’s on the tree.'};
 (async()=>{try{db=await window.claude?.use?.('db')}catch(e){}if(!db)return;db.collection('questions').onSnapshot(s=>{const loc=mine.slice();mine=s.docs.map(d=>d.data()).filter(m=>m&&m.text).map(m=>({text:String(m.text),at:+m.at||0,day:String(m.day||'')}));if(!s.metadata?.fromCache)loc.forEach(m=>{if(!up[m.at]&&!mine.some(x=>x.at==m.at)){up[m.at]=1;mine.push(m);db.doc('questions/q'+m.at).set(m).then(()=>{try{localStorage.removeItem('treeQs')}catch(e){}}).catch(()=>{})}});mine.sort((a,b)=>b.at-a.at);list()},()=>{})})();
 pick(8);list();
-}</script></body></html>
+}</script><script data-goatcounter="https://bymujeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

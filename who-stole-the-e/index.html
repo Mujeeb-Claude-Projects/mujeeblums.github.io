@@ -150,4 +150,5 @@ function fin(){sd=10;const w=S.end;$('#app').innerHTML=bar()+`<div class="art">$
  if(w<0)return;const N=()=>{S.nm=$('#dn').value.trim();save();$('#cn').textContent=S.nm||'The Detective';const k=(S.nm.match(/e/gi)||[]).length;$('#cj').textContent=S.nm?(k?`(Everett has counted the Es in your name. There ${k==1?'is 1':'are '+k}. Guard ${k==1?'it':'them'}.)`:'(Your name has no Es in it at all. Everett is watching you.)'):''};N();$('#dn').oninput=N;
  const X=()=>{const v=$('#ne').value;S.best=v;save();const e=(v.match(/e/gi)||[]).length,n=(v.match(/[a-z’']+/gi)||[]).length;$('#nm').style.color=e?'#b3231b':'var(--teal)';$('#nm').textContent=!n?'':e?`Alarm! ${e} E${e>1?'s have':' has'} got in: ${(v.match(/[a-z’']*e[a-z’']*/gi)||[]).slice(0,4).join(', ')}`:n<6?`${n} word${n>1?'s':''}, no Es. Go on.`:n<12?`${n} words, no Es. Everett has stopped talking.`:n<20?`${n} words, no Es. That is a lot.`:`${n} words and not a single E. Everett would like your autograph.`};X();$('#ne').oninput=X}
 render();
-}</script></body></html>
+}</script><script data-goatcounter="https://bymujeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

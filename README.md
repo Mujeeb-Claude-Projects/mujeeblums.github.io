@@ -8,6 +8,7 @@ Small games, stories and curiosities, made with Claude: https://bymujeeb.github.
 2. Put a 900 x 600 picture in `img/` with the same name, such as `img/my-new-game.jpg`.
 3. Add an entry to the list in `projects.js`, with its age range and type. The homepage puts it on the shelf for its youngest age.
 4. Give the page a Home link: `<a href="../">Home</a>`.
+5. Copy the GoatCounter line from the bottom of another page, just before `</body>`, so its visits are counted.
 
 The homepage and its filter buttons update themselves from `projects.js`.
 

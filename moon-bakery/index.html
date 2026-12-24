@@ -146,4 +146,5 @@ function ring(){t(1320,0,.9,.2,'sine');t(1980,.02,.7,.08,'sine');
  setTimeout(()=>{$('cu').className='yay';stars($('cu'));[0,.16,.32].forEach(a=>t(180,a,.08,.2,'square'));[523,659,784].forEach((f,i)=>t(f,.6+i*.13,.3))},800);
  setTimeout(()=>{n++;n<O.length?start():party()},3300)}
 function party(){const g=done.length?done:[];$('guests').innerHTML=(g.length?g:mine.map((k,i)=>({c:Object.keys(C)[(i+2)%6],k}))).map((x,i)=>`<div class="gst" style="--d:${-i*.27}s"><div>${sv(V,C[x.c])}</div><div>${x.k?cake(x.k):''}</div></div>`).join('');$('mine').style.display=g.length?'':'none';$('guests').style.gridTemplateColumns=g.length?'':'repeat('+Math.min(2,mine.length)+',minmax(0,1fr))';$('mine').innerHTML=mine.map(c=>`<div>${cake(c)}</div>`).join('');show('party');[392,523,659,784,659,784].forEach((f,i)=>t(f,i*.17,.35))}
-}</script></body></html>
+}</script><script data-goatcounter="https://bymujeeb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
