@@ -98,7 +98,7 @@ export class Creature {
   /* x,y: where the feet are. size: height in stage units of the biggest side */
   draw(g, t, x, y, size, o = {}) {
     const b = this.b, k = size / Math.max(b.w, b.h), fr = boil(t + (o.ph || 0)), ax = b.x + b.w / 2, ay = b.y + b.h, pk = t - this.poke;
-    const wob = pk < 1.2 ? Math.sin(pk * 22) * Math.exp(-pk * 4) : 0;
+    const wob = pk >= 0 && pk < 1.2 ? Math.sin(pk * 22) * Math.exp(-pk * 4) : 0;
     const sway = (o.sway ?? 14) * Math.sin(t * 1.7 + (o.ph || 0)) + wob * 60 + (o.lean || 0), sq = 1 + (o.squash || 0) + wob * .1 + Math.sin(t * 2.3 + (o.ph || 0)) * .012, fl = o.flip ? -1 : 1;
     const off = v => { const u = clamp((ay - v) / b.h, 0, 1.6); return sway * u * u; };
     g.save(); g.translate(x, y - (o.lift || 0)); if (o.rot) { g.translate(0, -b.h * k / 2); g.rotate(o.rot); g.translate(0, b.h * k / 2); } g.scale(k * fl / Math.sqrt(sq), k * sq); if (o.alpha != null) g.globalAlpha = o.alpha;
