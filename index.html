@@ -17,16 +17,16 @@ header{background:var(--sun);padding:clamp(22px,4vw,40px) 0}h1{font-size:clamp(3
 .f button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;padding:6px 16px;border:2px solid #d9d6e4;border-radius:999px;background:#fff}
 .f button:hover{border-color:var(--ink)}.f button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 #n{margin:12px 0 16px;color:var(--soft)}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;padding-bottom:56px}
+#list{padding-bottom:30px}.shelf{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 28px;padding:30px 0 36px;border-top:2px solid #eceaf2}.shelf[hidden]{display:none}.shelf>h2{font-size:28px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 .c{color:inherit;text-decoration:none;display:block}
 .c img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#eee;margin-bottom:12px}
-.c h2{font-size:25px}.c:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.c h3{font:400 23px/1.12 "Young Serif",Georgia,serif;margin:0}.c:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .c p{margin:.3em 0 .35em}.c small{font-size:15px;color:var(--soft);font-weight:700}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:18px}
 #none{padding:20px 0 60px}#none button{font:inherit;font-weight:700;color:inherit;background:var(--sun);border:0;border-radius:999px;min-height:46px;padding:8px 20px;cursor:pointer}
 footer{border-top:2px solid #eceaf2;color:var(--soft);font-size:15px;padding:20px 0 36px}footer p{margin:0}
-@media(max-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#filters{gap:10px;padding-top:16px}.f{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}.f span{flex:0 0 42px}.f button{flex:none;padding:6px 13px;font-size:16px}#n{margin:8px 0 14px}#list{grid-template-columns:1fr;gap:20px}.c{display:grid;grid-template-columns:124px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;align-items:start}.c img{grid-row:1/4;aspect-ratio:1;margin:0;border-radius:16px}.c h2{font-size:21px}.c p{font-size:16px;line-height:1.35}}
+@media(max-width:900px){.shelf{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#filters{gap:10px;padding-top:16px}.f{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}.f span{flex:0 0 42px}.f button{flex:none;padding:6px 13px;font-size:16px}#n{margin:8px 0 14px}.shelf{padding:20px 0 26px;gap:14px}.shelf>h2{font-size:25px}.row{grid-template-columns:1fr;gap:18px}.c{display:grid;grid-template-columns:124px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;align-items:start}.c img{grid-row:1/4;aspect-ratio:1;margin:0;border-radius:16px}.c h3{font-size:21px}.c p{font-size:16px;line-height:1.35}}
 </style></head><body>
 <header><div class="in"><h1>byMujeeb</h1><p>Small games, stories and curiosities, made with Claude.</p></div></header>
 <main class="in"><div id="filters"><div class="f" id="fa" role="group" aria-label="Filter by age"><span>Age</span></div><div class="f" id="fk" role="group" aria-label="Filter by type"><span>Type</span></div></div>
@@ -43,8 +43,11 @@ try{const s=JSON.parse(sessionStorage.filters||'{}');if(AGES[s.a])a=s.a;if(KINDS
 const btn=(box,label,on,go)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',(box.id=='fa'?'Ages: ':'Type: ')+label);b.setAttribute('aria-pressed',on);b.onclick=go;box.append(b);return b};
 const ab=AGES.map((g,i)=>btn($('fa'),g[0],false,()=>{a=i;show()})),kb=KINDS.map(x=>btn($('fk'),x,false,()=>{k=x;show()}));
 const ageText=([x,y])=>y>=99?`Ages ${x} and up`:`Ages ${x} to ${y}`;
-const cards=PROJECTS.map(p=>{const c=document.createElement('a');c.className='c';c.href=p.folder+'/';const i=new Image(900,600);i.src=`img/${p.folder}.jpg`;i.alt='';i.loading='lazy';const h=document.createElement('h2'),d=document.createElement('p'),s=document.createElement('small');h.textContent=p.title;d.textContent=p.about;s.textContent=`${ageText(p.ages)} · ${p.kind.join(', ')}`;c.append(i,h,d,s);$('list').append(c);return c});
+const SHELVES=[['For the littlest',0],['Ages 4 to 6',4],['Ages 7 to 10',7],['Older children and grown-ups',9]].map(([t,from])=>{const el=document.createElement('section'),h=document.createElement('h2'),row=document.createElement('div');el.className='shelf';row.className='row';h.textContent=t;el.append(h,row);$('list').append(el);return{from,el,row}});
+const shelfOf=p=>SHELVES.filter(s=>s.from<=p.ages[0]).pop();
+const cards=PROJECTS.map(p=>{const c=document.createElement('a');c.className='c';c.href=p.folder+'/';const i=new Image(900,600);i.src=`img/${p.folder}.jpg`;i.alt='';i.loading='lazy';const h=document.createElement('h3'),d=document.createElement('p'),s=document.createElement('small');h.textContent=p.title;d.textContent=p.about;s.textContent=`${ageText(p.ages)} · ${p.kind.join(', ')}`;c.append(i,h,d,s);shelfOf(p).row.append(c);return c});
 function show(){let n=0;const[,lo,hi]=AGES[a];PROJECTS.forEach((p,i)=>{const ok=p.ages[0]<=hi&&p.ages[1]>=lo&&(k=='All'||p.kind.includes(k));cards[i].hidden=!ok;cards[i].style.display=ok?'':'none';n+=ok});
+ SHELVES.forEach(s=>s.el.hidden=![...s.row.children].some(c=>!c.hidden));
  ab.forEach((b,i)=>b.setAttribute('aria-pressed',i==a));kb.forEach((b,i)=>b.setAttribute('aria-pressed',KINDS[i]==k));
  $('n').textContent=n==PROJECTS.length?`${n} to try`:n?`${n} of ${PROJECTS.length}`:'';$('none').hidden=n>0;try{sessionStorage.filters=JSON.stringify({a,k})}catch(e){}}
 $('reset').onclick=()=>{a=0;k='All';show()};show();

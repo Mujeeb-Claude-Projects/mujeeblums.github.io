@@ -1,0 +1,183 @@
+lion    hello1    Good morning! It is I.
+lion    hello2    I have arrived. You may begin.
+lion    tickle1   Hee hee hee! Lions are not ticklish. Hee hee!
+lion    tickle2   Ha ha! Stop it. No. Do it again.
+lion    comb      Yes. Every single hair, please.
+lion    cut       Snip away. I have plenty.
+lion    grow      More! A lion can never have too much.
+lion    dry       I am facing the wind. Like a statue.
+lion    colour    Ooh. That is a very brave colour.
+lion    curl      Bouncy! I am a bouncy lion.
+lion    wash      Bubbles! How very grand.
+lion    rinse     Whoo! I am not wet. I am shiny.
+lion    pretty    For me? Naturally.
+lion    bird      There's a bird in my mane! So that is who was singing.
+lion    snail     A snail! He must have been walking for weeks.
+lion    brush     My toothbrush! I looked everywhere for that.
+lion    short1    Oh! My neck! I have a neck!
+lion    short2    So light! I feel like a very brave peach.
+lion    long1     Look at it! It goes on for ever!
+lion    long2     That is not a mane. That is a whole sofa.
+lion    bright1   I am the most colourful lion in the world.
+lion    bright2   Oh! The sunset will be jealous.
+lion    bows1     All these treasures, and every one is on me!
+lion    bows2     I sparkle from every side. Look. And this side.
+lion    curly     I look like a bowl of noodles. I love noodles.
+lion    plain1    Magnificent. Just as I expected.
+lion    plain2    Oh yes. There I am.
+lion    bye       Thank you. You may wave now.
+lion    back      It grew back! It always does.
+lion    sneeze    Ah. Ah. Ah, choo!
+calf    hello1    Hello? Is this the shop? I can't see a thing.
+calf    hello2    Is somebody there? You smell nice.
+calf    sees1     Oh! Oh! It's you! You have a face!
+calf    sees2     Look! There's a whole room in here!
+calf    tickle1   Moo hoo hoo! That tickles!
+calf    tickle2   Not the nose! Moo hoo hoo!
+calf    comb      Ooh. Left a bit. That's the spot.
+calf    cut       Something is falling. Is it snowing?
+calf    grow      It's getting dark again. How cosy.
+calf    dry       What a warm little storm.
+calf    colour    What colour is it? Don't tell me. No, tell me!
+calf    curl      My hair is going boing.
+calf    wash      Oh! It smells like strawberries in here.
+calf    rinse     Shake, shake, shake! Did I get you?
+calf    pretty    Is it on? Do I look like a present?
+calf    frog      A frog! Hello, frog. Have you been there all week?
+calf    sock      That's not my sock. I don't even wear socks.
+calf    carrot    A carrot! I was saving that.
+calf    short1    My ears are cold. I like it!
+calf    short2    I can see my feet! Hello, feet!
+calf    long1     I'm a haystack with legs.
+calf    long2     I can't see a thing. It's perfect.
+calf    bright1   I look like a whole garden!
+calf    bows1     I'm a present! Who am I for?
+calf    bows2     So many pretty things. Is it a party?
+calf    curly     Curls! Boing, boing, boing!
+calf    plain1    So that's what I look like. How lovely.
+calf    plain2    Oh! She's nice. Oh, it's me!
+calf    bye       Bye bye! I'll try not to bump into the door.
+calf    back      My hair came back. I think it missed me.
+calf    sneeze    Ah. Ah. Ah, moo!
+alpaca  hello1    Hmm hmm hmm. Good day.
+alpaca  hello2    What a nice chair. Does it hum?
+alpaca  tickle1   Oh! Hoo hoo hoo. My knees!
+alpaca  tickle2   Careful. I am full of giggles.
+alpaca  comb      Hmm hmm hmm. Don't mind me.
+alpaca  cut       There goes a sweater.
+alpaca  grow      I am turning into a cloud.
+alpaca  dry       Warm wind. I could fall asleep sitting up.
+alpaca  colour    Ooh. That colour tastes of plums.
+alpaca  curl      More curls? On me? Go on, then.
+alpaca  wash      Lovely. A bath with no bath in it.
+alpaca  rinse     Oh dear. I have gone all thin.
+alpaca  pretty    How elegant. I shall hum about it.
+alpaca  spoon     My soup spoon! I have been using a leaf.
+alpaca  yarn      Oh. Somebody was knitting back there.
+alpaca  hedgehog  Hush. He's sleeping. He looks so comfy.
+alpaca  short1    Goodness. What a very long neck I have.
+alpaca  short2    I feel like a boiled egg. A happy one.
+alpaca  long1     I am mostly cloud now.
+alpaca  long2     If you need me, I'm in here somewhere.
+alpaca  bright1   I shall be famous on my hill.
+alpaca  bright2   Oh my. I look delicious.
+alpaca  bows1     I feel like a cake. A tall one.
+alpaca  bows2     Fancy. Fancy, fancy, fancy.
+alpaca  curly     Curls on curls on curls.
+alpaca  plain1    Hmm hmm hmm. Perfectly fluffy.
+alpaca  plain2    Well now. Who is that lovely alpaca?
+alpaca  bye       Goodbye. Hmm hmm hmm hmm.
+alpaca  back      It grew back while I was humming.
+alpaca  sneeze    Oh. Oh. Oh, choo. Pardon me.
+yeti    hello1    Um. Hello. I'm not scary. I checked.
+yeti    hello2    Hello. Is it all right that I'm so big?
+yeti    tickle1   Hoo hoo hoo! Nobody ever tickles me. Again, please.
+yeti    tickle2   Hee hee, hoo hoo!
+yeti    comb      That's so gentle. Thank you.
+yeti    cut       It's all right. I'm being brave.
+yeti    grow      Oh good. More to hide behind.
+yeti    dry       It's never this warm where I live.
+yeti    colour    Everyone will look at me. Maybe that's nice.
+yeti    curl      Is that me? Going boing?
+yeti    wash      It's like snow, but friendly.
+yeti    rinse     Sorry. Sorry. Did I splash you?
+yeti    pretty    For me? Really?
+yeti    penguin   Oh, hello! I wondered who was giggling.
+yeti    lolly     My ice pop! And it's still cold.
+yeti    teddy     Oh! My teddy. He wanted to come too.
+yeti    short1    There's my face. Hello, face.
+yeti    short2    I'm not hiding any more. Look!
+yeti    long1     I can be a tent. Who wants to come in?
+yeti    long2     So soft. I could hug myself.
+yeti    bright1   I'm a rainbow. A big, shy rainbow.
+yeti    bright2   Oh my. I might even go outside like this.
+yeti    bows1     I feel so fancy, I have to whisper.
+yeti    bows2     Is all of this for me? Oh my.
+yeti    curly     I'm all springy.
+yeti    plain1    Is that really me? He looks nice.
+yeti    plain2    Oh. Oh, I like him.
+yeti    bye       Thank you. You're very kind.
+yeti    back      It grew again. I hope that's all right.
+yeti    sneeze    Ah. Ah. Choo. Sorry.
+dog     hello1    Hello hello hello! Is it my turn? It's my turn!
+dog     hello2    I ran all the way! What are we doing?
+dog     sees1     Whoa! You! I knew it was you! Hello!
+dog     sees2     I can see! What's that? And that? And that?
+dog     tickle1   Ha ha ha! My leg! My leg is going!
+dog     tickle2   Ha ha! You got me! Ha ha!
+dog     comb      Is that a stick? Can I have it?
+dog     cut       Bye bye, hair! Stay. Good hair.
+dog     grow      It's coming out! It's all coming out!
+dog     dry       It's like a car window! Woo hoo!
+dog     colour    I can smell that colour!
+dog     curl      What does it do? What does it do? Oh!
+dog     wash      Not the bath! Oh, wait. I love the bath.
+dog     rinse     Shake shake shake shake shake!
+dog     pretty    Is it food? It's not food. I still love it!
+dog     ball      My ball! My ball! My ball!
+dog     duck      Quack! I mean, woof!
+dog     slipper   Um. I did not put that there.
+dog     short1    I'm fast now! Look how fast I'm sitting!
+dog     short2    There's a dog in the mirror! I like him!
+dog     long1     Wait. Which end is my front?
+dog     long2     I'm a mop! I'm a good mop!
+dog     bright1   I'm every colour! I'm a party!
+dog     bright2   Oh wow! Oh wow! Oh wow!
+dog     bows1     There are things on my head, and I'm allowed!
+dog     bows2     Fancy dog! Fancy dog! Fancy dog!
+dog     curly     I'm a poodle! Don't tell the poodles.
+dog     plain1    That's me! That's me! That's me!
+dog     plain2    Who's a good dog? It's me!
+dog     bye       Best day ever! Same time tomorrow?
+dog     back      Look! More hair! I made it myself!
+dog     sneeze    Ah. Ah. Ah, woof!
+puff    hello1    Hello. I'm in here.
+puff    hello2    Please be careful. I am very small inside.
+puff    tickle1   Eee, hee hee hee hee!
+puff    tickle2   Hee hee! That's my tummy. I think.
+puff    comb      Go round and round. I'm round.
+puff    cut       Where is the rest of me going?
+puff    grow      Bigger. Bigger. Bigger!
+puff    dry       Don't blow me away. Oh, go on.
+puff    colour    Now I'm a flavour.
+puff    curl      I'm a noodle nest.
+puff    wash      I can't find my feet.
+puff    rinse     Oh oh oh! I'm a wet sock.
+puff    pretty    It's bigger than me. Perfect.
+puff    bee       Oh! Are you a small me?
+puff    key       A key! What does it open?
+puff    baby      That's my cousin. She's shy.
+puff    short1    Ta-da! I was a chick the whole time!
+puff    short2    Oh! So this is my tummy.
+puff    long1     I am enormous. Nobody can stop me.
+puff    long2     I'm a planet!
+puff    bright1   I'm a firework, sitting down.
+puff    bright2   I am every candy in the shop.
+puff    bows1     I'm under here. Hello!
+puff    bows2     I am mostly bow now.
+puff    curly     Curly, curly, curly me.
+puff    plain1    Round. Yes. Very good.
+puff    plain2    That's a very good puff.
+puff    bye       One big puff, and home I go.
+puff    back      I puffed up again. Poof.
+puff    sneeze    Ah. Ah. Poof!

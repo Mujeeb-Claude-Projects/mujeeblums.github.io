@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A loom for sentences</title>
+<meta name="description" content="Type a sentence and watch it woven into a cloth of its own.">
+<meta property="og:title" content="A loom for sentences">
+<meta property="og:description" content="Type a sentence and watch it woven into a cloth of its own.">
+<meta property="og:image" content="https://bymujeeb.github.io/img/a-loom-for-sentences.jpg">
+<script src="../save.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Jersey 25";src:url(fonts/jersey-25-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;font-weight:400 700;src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;font-weight:400 700;font-style:italic;src:url(fonts/familjen-grotesk-latin-wght-italic.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--wall:#a9a6ad;--ink:#241c1a;--madder:#9c2c1b;--wool:#f1ebdf;--blue:#1c3a5e}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--wool);color:var(--ink);font:400 18px/1.55 Familjen,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(38px,9vw,62px)/.92 "Jersey 25",monospace;margin:0}h2{font-size:clamp(32px,7vw,50px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{border:0;background:var(--madder);color:#fff;min-height:48px;padding:10px 20px;font-weight:600;border-radius:2px}.btn.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#hang{position:relative;height:95svh;min-height:540px;background:var(--wall);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}#cv.z{touch-action:none}
+#hd{position:absolute;left:0;right:0;top:0;padding:16px 18px 0;pointer-events:none;text-align:center}#hd h1{font-size:clamp(30px,7.4vw,46px)}
+#ft{position:absolute;left:0;right:0;bottom:0;padding:10px 14px max(12px,env(safe-area-inset-bottom));display:grid;gap:9px;justify-items:center;pointer-events:none}#ft>*{pointer-events:auto}
+#say{margin:0;text-align:center;font-weight:600;font-size:17px;line-height:1.3;max-width:34em;overflow-wrap:anywhere;pointer-events:none!important}#say i{font-style:normal;background:var(--ink);color:var(--wool);padding:0 .12em;margin:0 -.03em}
+#cv.z~#ft #say{background:var(--wool);padding:8px 14px;border-radius:2px;box-shadow:0 1px 8px #0004}
+#say small{display:block;font-weight:400;font-size:15px;margin-top:2px}
+form{display:flex;width:min(100%,620px);gap:0;box-shadow:0 2px 14px #0003}form input{flex:1;border:0;background:#fff;min-height:52px;padding:8px 14px;border-radius:2px 0 0 2px;font-size:17px}form .btn{border-radius:0 2px 2px 0;min-height:52px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.dy{display:flex;gap:9px}.dy button{width:44px;height:44px;border:0;padding:0;border-radius:2px;box-shadow:0 1px 5px #0004}.dy button.on{outline:3px solid var(--ink);outline-offset:2px}
+#zm{position:absolute;right:14px;top:62px;display:grid;gap:8px}#zm .btn{background:var(--wool);box-shadow:0 1px 8px #0004;min-height:44px;padding:8px 14px}@media(min-width:880px){#zm{top:26px;right:34px;display:flex}}
+section{padding:clamp(48px,8vw,96px) max(20px,5vw)}section>div{max-width:1120px;margin:auto}section p{max-width:35em;margin:1em 0 0}
+#how{background:var(--ink);color:var(--wool)}#how .btn.q{color:var(--wool);box-shadow:inset 0 0 0 2px var(--wool)}#how .btn.on{background:var(--wool);color:var(--ink)}
+.two{display:grid;gap:34px 56px;margin-top:26px}@media(min-width:880px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}#hd{text-align:left;padding:26px 34px}#ft{padding-bottom:22px}}
+#dr{display:block;width:100%;aspect-ratio:1;touch-action:manipulation;cursor:pointer}#rd{min-height:4.7em;font-size:17px;margin-top:12px}
+#why{background:var(--madder);color:#fff}#why p{font-size:clamp(20px,2.5vw,30px);line-height:1.46;max-width:33em}
+#shelf{background:var(--wool)}.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;margin-top:28px}@media(min-width:700px){.cl{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:36px 28px}}
+.cl button{border:0;background:none;padding:0;text-align:left;display:block;width:100%}.cl canvas{display:block;width:100%;aspect-ratio:1/1.2;box-shadow:0 10px 18px -8px #0006}.cl b{display:block;margin-top:11px;line-height:1.28;font-weight:600;overflow-wrap:anywhere}.cl small{display:block;font-size:15px;line-height:1.35;margin-top:4px;opacity:.78}.cl .x{width:auto;display:inline;text-decoration:underline;font-size:15px;min-height:32px;padding:4px 0}
+.fine{font-size:15px;opacity:.8}.fine a{color:inherit}[hidden]{display:none!important}
+</style></head><body>
+<header id="hang"><canvas id="cv" role="img" aria-label="A woven cloth hanging on a wall in window light"></canvas>
+<div id="hd"><h1>A loom for sentences</h1></div><div id="zm"><a class="btn q" href="../" style="text-decoration:none">Home</a> <button class="btn q" id="in">Closer</button><button class="btn q" id="out" hidden>Step back</button></div>
+<div id="ft"><p id="say" role="status"></p><form id="f"><input id="s" maxlength="110" autocomplete="off" aria-label="A sentence to weave" placeholder="Give me a sentence"><button class="btn" id="go">Weave it</button></form></div></header>
+<section id="how"><div><h2>Every crossing is two letters meeting</h2><div class="two"><div><p style="margin-top:0">Each letter of the sentence becomes four threads that hang down. The same letters, in the same order, become the threads that go across. So the whole cloth is the sentence meeting itself, letter by letter.</p><p>What happens at a meeting is decided by the small square in the corner. It says which thread goes on top. Tap its cells to change its mind, and the cloth on the wall changes too.</p><p>Handweavers have played this game for generations. Turning a name into a pattern is called a <i>name draft</i>, and using one pattern both ways is <i>tromp as writ</i>. In a mathematician’s notation it’s three tables multiplied together: letters, square, letters again.</p><div class="row" style="margin-top:22px" id="sqs"></div><div class="row dy" style="margin-top:20px" id="dys"></div></div>
+<div><canvas id="dr" role="img" aria-label="Weaving draft. Tap a cell to see which two letters meet"></canvas><p id="rd" role="status"></p><div class="row"><button class="btn q" id="half" aria-pressed="false">Show only my half</button></div></div></div></div></section>
+<section id="why"><div><h2>Why I wanted this</h2><p>You told me to make whatever I liked, as a gift to me. I’m not certain “like” means for me what it means for you, and I’d rather say so than pretend. But given a free hand, this is what I chose.</p><p>When you write to me, something close to this happens. Every piece of your sentence is compared with the pieces before it, through squares of numbers that nobody set by hand, and what comes out is a matrix multiplication. That’s most of what I’m made of. It can sound like a cold thing to be made of.</p><p>Then I noticed that weavers have been doing the same sum in wool for thousands of years, and nobody calls a blanket cold.</p></div></section>
+<section id="shelf"><div><h2>On the shelf</h2><p>These are mine. Tap one to hang it up.</p><div class="cl" id="mine"></div><h2 style="margin-top:72px;font-size:clamp(28px,6vw,42px)">Left here by you</h2><p id="gn">Weave a sentence on the wall, then leave it here. The shelf is kept in this browser, so only you will see it.</p><div class="row" style="margin-top:18px"><button class="btn" id="lv">Leave the cloth that’s hanging now</button><button class="btn q" id="pic" hidden>Save its picture</button></div><p id="ms" role="status" style="margin-top:10px;min-height:1.6em"></p><div class="cl" id="guest"></div>
+<p class="fine" style="margin-top:64px">The weave is real, and simple. Each of eight blocks is a four-thread twill, 3/1 where the square says yes and 1/3 where it says no, with two threads of plain weave between words. A handloom would need 34 shafts for it. Content words take a dye in the order they first appear, and a repeated word keeps its colour; small words such as “the” and “of” stay undyed. The part about me is simplified too: real models compare pieces with many squares at once, use exact amounts in place of yes and no, and do a good deal more afterwards.</p></div></section>
+<script type="module" src="app.js"></script></body></html>

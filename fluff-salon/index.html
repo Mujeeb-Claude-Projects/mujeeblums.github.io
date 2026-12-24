@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fluff salon</title>
+<meta name="description" content="Six very fluffy animals need a haircut. Comb, cut, grow, colour and curl. No reading needed.">
+<meta property="og:title" content="Fluff salon">
+<meta property="og:description" content="Six very fluffy animals need a haircut. Comb, cut, grow, colour and curl. No reading needed.">
+<meta property="og:image" content="https://bymujeeb.github.io/img/fluff-salon.jpg">
+<script src="../save.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f4d54">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="salon.css">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="A hair salon. An animal with a lot of hair sits in a red chair; tools stand on the shelf below."></canvas>
+<a id="home" href="../" aria-label="Home: all games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 3.5L21 11.5V20.5H14.5V14.5H9.5V20.5H3z" fill="currentColor"/></svg></a>
+<button id="mute" type="button" aria-label="Sound on or off" aria-pressed="false">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path class="horn" d="M8 19h7l11-9v28l-11-9H8z"/><path class="wave" d="M31 17q6 7 0 14M36 12q10 12 0 24"/><path class="cross" d="M32 18l11 12M43 18L32 30"/></svg>
+</button>
+<div id="wall" hidden>
+  <div id="pictures"></div>
+  <button id="back" type="button" aria-label="Back to the chair"></button>
+</div>
+<p id="sorry" hidden>The hair in this salon needs WebGL 2, which this browser does not offer. Please open the page in an up-to-date Chrome, Edge, Firefox or Safari.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

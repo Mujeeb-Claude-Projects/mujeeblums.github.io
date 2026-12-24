@@ -1,0 +1,43 @@
+@font-face { font-family: Chango; src: url(fonts/chango.woff2) format('woff2'); font-display: swap; }
+:root { color-scheme: only light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #0f4d54; }
+/* Until the paint is dry: a striped blind, a teal wall and the red cabinet, so that the first picture is there at once. */
+body { background: linear-gradient(#e4532f, #a93029) bottom / 100% 25% no-repeat, repeating-linear-gradient(90deg, #d9452f 0 9.09%, #fff0cf 9.09% 18.18%) top / 100% 40px no-repeat, #125a60; }
+body { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+canvas#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#mute { position: absolute; top: 4px; right: 4px; width: 46px; height: 46px; padding: 6px; border: 0; border-radius: 50%; background: rgba(12, 58, 66, .82); cursor: pointer; }
+#mute svg { width: 100%; height: 100%; display: block; }
+#mute .horn { fill: #ffe7b0; }
+#mute path { stroke: #ffe7b0; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+#mute .horn { fill: #ffe7b0; }
+#mute .cross, #mute[aria-pressed=true] .wave { display: none; }
+#mute[aria-pressed=true] .cross { display: inline; stroke: #ff8a66; }
+button:focus-visible { outline: 4px solid #ffe08a; outline-offset: 2px; }
+
+/* The wall of portraits: papered in plum, pictures hung a little crooked. */
+#wall { position: absolute; inset: 0; background: #5a2146; overflow: hidden; }
+#wall:not([hidden]) { animation: comeDown .5s cubic-bezier(.2, 1.1, .4, 1); }
+#wall.leaving { transform: translateY(-104%); transition: transform .32s ease-in; }
+@keyframes comeDown { from { transform: translateY(-104%); } }
+#pictures { position: absolute; inset: 0; overflow: hidden auto; padding: 22px max(10px, calc(50% - 560px)) 140px; touch-action: pan-y; overscroll-behavior: contain;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(43%, 176px), 1fr)); gap: 20px 6px; align-content: start; justify-items: center;
+  background-size: 88px 88px; scrollbar-width: none; }
+#pictures::-webkit-scrollbar { display: none; }
+.picture { position: relative; width: 92%; max-width: 190px; aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; cursor: pointer; filter: none; }
+.picture canvas, .picture img { position: absolute; }
+.picture .frame { inset: 0; width: 100%; height: 100%; }
+.picture img { left: 13.5%; top: 12%; width: 73%; height: 76%; object-fit: cover; border-radius: 3px; pointer-events: none; -webkit-user-drag: none; }
+.picture:active { transform: scale(.95) rotate(0deg) !important; }
+.picture.empty { cursor: default; opacity: .5; }
+#back { position: absolute; left: 50%; bottom: 14px; width: 112px; height: 112px; margin-left: -56px; border: 0; border-radius: 50%; padding: 0; background: #ffe2a2; box-shadow: 0 0 0 6px #d9452f, 0 9px 0 6px #9a2a26, 0 16px 20px 4px rgba(20, 0, 20, .4); cursor: pointer; overflow: hidden; }
+#back:active { transform: translateY(5px); }
+#back canvas { width: 100%; height: 100%; display: block; }
+
+#sorry { position: absolute; inset: 0; margin: auto; height: max-content; max-width: 26em; padding: 24px; color: #fff3d6; font: 18px/1.5 system-ui, sans-serif; text-align: center; user-select: text; }
+@media (prefers-reduced-motion: reduce) { #wall:not([hidden]) { animation: none; } #wall.leaving { transition: none; } }
+
+#home { position: absolute; top: 4px; left: 4px; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: rgba(12, 58, 66, .82); color: #ffe7b0; touch-action: manipulation; }
+#home svg { width: 100%; height: 100%; display: block; }
+@media (min-aspect-ratio: 1/1) { #home { left: auto; right: 56px; width: 46px; height: 46px; } }

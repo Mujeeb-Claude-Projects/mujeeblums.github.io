@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hello, elephant</title>
+<meta name="description" content="A baby elephant to touch and play with, on a grown-up’s lap. It waves goodbye at the end.">
+<meta property="og:title" content="Hello, elephant">
+<meta property="og:description" content="A baby elephant to touch and play with, on a grown-up’s lap. It waves goodbye at the end.">
+<meta property="og:image" content="https://bymujeeb.github.io/img/hello-elephant.jpg">
+<script src="../save.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A baby elephant sitting in a sunny meadow. Touch it and it touches back."></canvas>
+
+<div id="hold">
+  <button id="sun" type="button" aria-label="For grown-ups: hold for two seconds">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#ffd35c"/><stop offset="1" stop-color="#f3a338"/></radialGradient></defs>
+      <g id="rays" fill="#ffd977"></g>
+      <circle cx="60" cy="60" r="27" fill="url(#g)"/>
+      <circle id="ring" cx="60" cy="60" r="46" fill="none" stroke="#e8553d" stroke-width="6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 60 60)"/>
+    </svg>
+  </button>
+  <p id="hint">Grown-ups: hold the sun</p>
+</div>
+
+<div id="load" aria-hidden="true"><i></i></div>
+
+<div id="card" hidden role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="note">
+    <h1 id="ct">For the grown-up</h1>
+    <p>Sit together. Let them touch anything; the elephant answers.</p>
+    <p>When it asks &ldquo;Where are your ears?&rdquo;, touch theirs.</p>
+    <p>After about five minutes it waves bye-bye and goes home. That&rsquo;s the end.</p>
+    <p>There&rsquo;s a <a href="fold-up-book.pdf" target="_blank" rel="noopener">paper book to print and fold</a>, too.</p>
+    <div class="row"><button id="back" type="button">Back to the elephant</button><button id="mute" type="button">Turn sound off</button><button id="again" type="button">Start again</button><a href="../">Home: all games</a></div>
+  </div>
+</div>
+<p id="sorry" hidden>This elephant needs a browser that can draw in 3D (WebGL 2). Please try Chrome or Safari.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

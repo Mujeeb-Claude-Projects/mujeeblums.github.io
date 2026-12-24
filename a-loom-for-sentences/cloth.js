@@ -1,0 +1,65 @@
+/* The hanging cloth: a small spring simulation for the folds, and a shader that weaves every thread, from across the room down to the fibres. */
+import * as T from './lib/three.module.min.js';
+import { pixels, threads } from './weave.js';
+const NX = 34, NY = 46, H = 2, W0 = H / 1.42;
+const light = new T.Vector3(-.78, .5, .62).normalize();
+/* light from a tall window, thrown across the wall */
+const GOBO = `float bar(float a,float b,float s,float x){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
+float win(vec2 p){p.y+=p.x*.34;p.x+=.12;p.x=mod(p.x+1.55,3.1)-1.55;float m=0.;for(int i=0;i<2;i++)for(int k=0;k<3;k++){float x=-1.02+float(i)*1.02,y=-1.32+float(k)*.9;m+=bar(x,x+.93,.05,p.x)*bar(y,y+.8,.05,p.y);}return m;}`;
+const VS = `out vec2 vUv;out vec3 vN;out vec3 vP;out vec3 vT;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const FS = `precision highp float;precision highp int;in vec2 vUv;in vec3 vN;in vec3 vP;out vec4 O;
+uniform sampler2D tW,tF,tS,tFar;uniform ivec2 N;uniform float woven,fringe;uniform vec4 sel;uniform float selOn;uniform vec3 L;
+${GOBO}
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+bool ov(ivec2 c){c=clamp(c,ivec2(0),N-1);float a=texelFetch(tW,ivec2(c.x,0),0).a*255.,b=texelFetch(tF,ivec2(c.y,0),0).a*255.;int s=c.x+c.y;if(a>200.||b>200.)return (s&1)==0;
+ float k=texelFetch(tS,ivec2(int(b/16.+.5),int(a/16.+.5)),0).r;return k>.5?(s&3)!=0:(s&3)==0;}
+/* one yarn, seen from above. x across, y along (in thread widths). Where it dives under its neighbour it rounds off like a capsule. */
+vec4 yarn(vec3 c,float x,float y,float e0,float e1,float fy,float seed,out vec2 slope){
+ float u=(x-.5)*2./1.2;float t0=e0*max(0.,1.-fy/.5),t1=e1*max(0.,1.-(1.-fy)/.5),t=max(t0,t1);float fz=ns(vec2(y*7.+seed*9.,u*3.+seed*40.))-.5;
+ float q=u*u+t*t*.9+fz*.10*(abs(u)+t);float r=sqrt(max(0.,1.-q));
+ float tw=y*.86+u*.40+seed*7.;float s=fract(tw)-.5;float ply=1.-pow(abs(s)*2.,3.);
+ float fib=ns(vec2((y*.86+u*.4)*2.+seed*31.,(u*1.0-y*.42)*11.))*.55+ns(vec2(y*5.+u*4.+seed*3.,(u-y*.45)*27.))*.45;
+ slope=vec2(-u*.95-s*.42,(t0-t1)*-.95+(fib-.5)*.34);
+ float sh=(.50+.50*r)*(.80+.20*ply)*(.82+.36*fib);return vec4(c*sh+.018*fib,smoothstep(0.,.30,r));}
+void main(){
+ vec2 g=vUv*vec2(N);float fw=max(fwidth(g.x),fwidth(g.y));ivec2 c=ivec2(floor(g));vec2 f=fract(g);float near=1.-smoothstep(.16,.62,fw);
+ float line=1.-woven;bool done=vUv.y>line+(fringe>.5?.032:0.)*step(.001,1.);if(vUv.y<.032)done=false;
+ vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 col;float a=1.;vec2 sl=vec2(0.);
+ if(!done){vec4 w=texelFetch(tW,ivec2(clamp(c.x,0,N.x-1),0),0);if(vUv.y<.004+.02*h1(vec2(float(c.x/4),3.)))discard;float d=abs(f.x-.5);float pinch=vUv.y<.032?1.:1.;vec4 y=yarn(w.rgb,clamp((f.x-.5)*1.5+.5,0.,1.),g.y,0.,0.,.5,h1(vec2(c.x,1.)),sl);if(near>.5&&d>.34)discard;col=mix(w.rgb*.72,y.rgb,near);a=mix(.30+.62*step(.34,h1(vec2(floor(g.x/max(1.,floor(fw*2.4))),7.))),1.,near);}
+ else{bool o=ov(c);vec4 w=texelFetch(tW,ivec2(c.x,0),0),t=texelFetch(tF,ivec2(c.y,0),0);vec3 far=texture(tFar,vUv).rgb*.8;
+  if(near>.01){vec4 y;vec2 s;if(o){float e0=ov(c-ivec2(0,1))?0.:1.,e1=ov(c+ivec2(0,1))?0.:1.;y=yarn(w.rgb,f.x,g.y,e0,e1,f.y,h1(vec2(c.x,1.)),s);sl=s;}else{float e0=!ov(c-ivec2(1,0))?0.:1.,e1=!ov(c+ivec2(1,0))?0.:1.;y=yarn(t.rgb,f.y,g.x,e0,e1,f.x,h1(vec2(c.y,2.)),s);sl=s.yx;}
+   vec3 under=(o?t.rgb:w.rgb)*.42;vec3 q=mix(under,y.rgb*1.12,y.a);col=mix(far,q,near);}else col=far;}
+ col*=col*.35+.75;
+ vec3 tx=normalize(cross(vec3(0,1,0),n)),ty=cross(n,tx);vec3 m=normalize(n+(tx*sl.x+ty*sl.y)*near*.62);float d=dot(m,L);float dif=max(0.,d*.82+.18);float sheen=pow(1.-abs(n.z),3.)*.16;
+ float wn=win(vP.xy+L.xy*.05);vec3 li=vec3(.50,.52,.60)*(.76+.2*n.y+.2*n.z)+vec3(1.30,1.17,.98)*dif*mix(.16,1.,wn);
+ if(selOn>.5&&done){vec2 p=floor(g);float A=step(sel.x,p.x)*step(p.x,sel.y),B=step(sel.z,p.y)*step(p.y,sel.w);li*=mix(.42,1.,max(A,B)*.84+A*B*.22);}
+ O=vec4(pow(col*li+sheen*li*.2,vec3(.92)),a);}`;
+export class Cloth {
+  constructor(canvas) {
+    const R = this.R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.outputColorSpace = T.LinearSRGBColorSpace;
+    const S = this.scene = new T.Scene(); S.background = new T.Color('#cfc9c4'); this.cam = new T.PerspectiveCamera(30, 1, .01, 30); this.view = { x: 0, y: 0, z: 5 }; this.goal = { x: 0, y: 0, z: 5 };
+    const sun = this.sun = new T.DirectionalLight('#fff4e2', 3.3); sun.position.copy(light).multiplyScalar(5); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -1.9, right: 1.9, top: 1.7, bottom: -1.7, near: .1, far: 12 }); sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.002; S.add(sun, new T.AmbientLight('#c3c6d6', 2.35));
+    /* wall: limewash */
+    const wc = document.createElement('canvas'); wc.width = wc.height = 512; const g = wc.getContext('2d'); g.fillStyle = '#e2dcd6'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { const r = 8 + Math.random() * 46; g.fillStyle = `rgba(${Math.random() < .5 ? '255,252,246' : '150,140,140'},${.012 + Math.random() * .03})`; g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, r, r * (.3 + Math.random() * .5), Math.random() * 3, 0, 7); g.fill(); } const wt = new T.CanvasTexture(wc); wt.wrapS = wt.wrapT = T.MirroredRepeatWrapping; wt.repeat.set(3, 3);
+    const wm = new T.MeshLambertMaterial({ map: wt }); wm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vQ;void main() { vQ=position.xy;'); s.fragmentShader = s.fragmentShader.replace('void main() {', `varying vec2 vQ;${GOBO}\nvoid main() {`).replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse*=mix(.12,1.,win(vQ));'); }; const wall = new T.Mesh(new T.PlaneGeometry(16, 12), wm); wall.position.z = -.16; wall.receiveShadow = true; S.add(wall);
+    const oak = new T.MeshLambertMaterial({ color: '#8a5f3a' }), rod = new T.Mesh(new T.CylinderGeometry(.021, .021, W0 * 1.16, 18), oak); rod.rotation.z = Math.PI / 2; rod.position.set(0, H / 2 + .012, 0); rod.castShadow = true; S.add(rod); for (const s of [-1, 1]) { const k = new T.Mesh(new T.SphereGeometry(.036, 18, 14), oak); k.position.set(s * W0 * .58, H / 2 + .012, 0); k.castShadow = true; const p = new T.Mesh(new T.CylinderGeometry(.012, .012, .2, 10), new T.MeshLambertMaterial({ color: '#2b2624' })); p.rotation.x = Math.PI / 2; p.position.set(s * W0 * .5, H / 2 - .012, -.08); p.castShadow = true; S.add(k, p); }
+    /* the cloth */
+    const G = this.geo = new T.PlaneGeometry(W0, H, NX, NY), n = (NX + 1) * (NY + 1); this.p = new Float32Array(G.attributes.position.array); this.o = new Float32Array(this.p); G.attributes.position.setUsage(T.DynamicDrawUsage); this.n = n; const C = []; const id = (i, j) => j * (NX + 1) + i, add = (a, b, k) => C.push(a, b, Math.hypot(this.p[a * 3] - this.p[b * 3], this.p[a * 3 + 1] - this.p[b * 3 + 1]), k); for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { if (i < NX) add(id(i, j), id(i + 1, j), 1); if (j < NY) add(id(i, j), id(i, j + 1), 1); if (i < NX && j < NY) { add(id(i, j), id(i + 1, j + 1), .35); add(id(i + 1, j), id(i, j + 1), .35); } if (i < NX - 1) add(id(i, j), id(i + 2, j), .12); } this.C = new Float32Array(C); this.pin = Array.from({ length: NX + 1 }, (_, i) => [(-W0 / 2 + W0 * i / NX) * .93, H / 2, Math.sin(i / NX * Math.PI * 5) * .022]);
+    this.mat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, transparent: true, uniforms: { tW: { value: null }, tF: { value: null }, tS: { value: null }, tFar: { value: null }, N: { value: new T.Vector2(1, 1) }, woven: { value: 1 }, fringe: { value: 1 }, sel: { value: new T.Vector4() }, selOn: { value: 0 }, L: { value: light } } }); this.mesh = new T.Mesh(G, this.mat); this.mesh.castShadow = true; this.mesh.frustumCulled = false; S.add(this.mesh); this.wind = 1; this.t = 0; this.hand = null; for (let i = 0; i < 160; i++) this.step(1 / 60);
+  }
+  weave(D, quick) { const U = this.mat.uniforms, tex = (d, w, h, near = true) => { const t = new T.DataTexture(d, w, h, T.RGBAFormat); t.magFilter = near ? T.NearestFilter : T.LinearFilter; t.minFilter = near ? T.NearestFilter : T.LinearMipmapLinearFilter; t.generateMipmaps = !near; if (!near) t.anisotropy = 8; t.needsUpdate = true; return t; }; for (const k of ['tW', 'tF', 'tS', 'tFar']) U[k].value?.dispose(); this.D = D; U.tW.value = tex(threads(D.W), D.W.length, 1); U.tF.value = tex(threads(D.F), D.F.length, 1); const s = new Uint8Array(256); D.S.forEach((v, i) => s[i * 4] = v * 255); U.tS.value = tex(s, 8, 8); const P = pixels(D.W, D.F, D.S), fl = new Uint8Array(P.d.length), row = P.n * 4; for (let j = 0; j < P.m; j++) fl.set(P.d.subarray((P.m - 1 - j) * row, (P.m - j) * row), j * row); U.tFar.value = tex(fl, P.n, P.m, false); U.N.value.set(D.W.length, D.F.length); if (!quick) U.woven.value = 0; this.select(null); }
+  select(s) { const U = this.mat.uniforms; U.selOn.value = s ? 1 : 0; if (s) U.sel.value.set(...s); }
+  step(dt) {
+    const p = this.p, o = this.o, C = this.C, t = this.t += dt, h = dt * dt, amp = this.wind * .55; for (let i = NX + 1; i < this.n; i++) { const k = i * 3, u = p[k] * 2.1, v = p[k + 1] * 1.4, w = (Math.sin(t * .8 + u + v * .7) + Math.sin(t * 1.27 - u * 1.7 + v) * .6 + Math.sin(t * .31) * .8) * amp; let fz = w * .5, fx = w * .1; if (this.hand) { const dx = p[k] - this.hand.x, dy = p[k + 1] - this.hand.y, q = Math.exp(-(dx * dx + dy * dy) * 16); fz -= q * 26; fx += q * this.hand.vx * 16; } for (let a = 0; a < 3; a++) { const c = p[k + a], f = a == 0 ? fx : a == 1 ? -5.2 : fz; p[k + a] = c + (c - o[k + a]) * .982 + f * h; o[k + a] = c; } }
+    for (let it = 0; it < 7; it++) { for (let i = 0; i < C.length; i += 4) { const a = C[i] * 3, b = C[i + 1] * 3, dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, d = (l - C[i + 2]) / l * .5 * C[i + 3]; p[a] += dx * d; p[a + 1] += dy * d; p[a + 2] += dz * d; p[b] -= dx * d; p[b + 1] -= dy * d; p[b + 2] -= dz * d; } for (let i = 0; i <= NX; i++) { p[i * 3] = this.pin[i][0]; p[i * 3 + 1] = this.pin[i][1]; p[i * 3 + 2] = this.pin[i][2]; } } for (let i = 0; i < this.n; i++) if (p[i * 3 + 2] < -.145) p[i * 3 + 2] = -.145;
+  }
+  size(w, h, d) { this.R.setPixelRatio(d); this.R.setSize(w, h, false); this.w = w; this.h = h; this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); const f = Math.tan(Math.PI / 12); const pad = this.pad || { t: .1, b: .1 }, usable = 1 - pad.t - pad.b; this.home = Math.max(H * 1.075 / (2 * f * usable), W0 * 1.24 / (2 * f * this.cam.aspect)); const full = 2 * f * this.home; this.homeY = (pad.t - pad.b) / 2 * full; if (!this.zoomed) this.reset(true); }
+  reset(now) { this.zoomed = false; this.goal = { x: 0, y: this.homeY, z: this.home }; if (now) this.view = { ...this.goal }; }
+  get min() { return W0 / this.D.W.length * 9 / (2 * Math.tan(Math.PI / 12) * Math.min(1, this.cam.aspect)); }
+  zoom(k, px, py) { const a = this.world(px, py, this.goal), z = Math.max(this.min, Math.min(this.home, this.goal.z * k)); this.goal.z = z; const b = this.world(px, py, this.goal); this.goal.x += a.x - b.x; this.goal.y += a.y - b.y; this.zoomed = z < this.home * .97; if (!this.zoomed) this.reset(); this.clamp(); }
+  clamp() { const u = 1 - this.goal.z / this.home; this.goal.x = Math.max(-W0 / 2 * u - .02, Math.min(W0 / 2 * u + .02, this.goal.x)); this.goal.y = Math.max(-H / 2 * u + this.homeY * (1 - u), Math.min(H / 2 * u + this.homeY * (1 - u), this.goal.y)); }
+  world(px, py, v = this.view) { const h = 2 * Math.tan(Math.PI / 12) * v.z; return { x: v.x + (px / this.w - .5) * h * this.cam.aspect, y: v.y + (.5 - py / this.h) * h }; }
+  pick(px, py) { this.geo.computeBoundingSphere(); const r = this.ray || (this.ray = new T.Raycaster()); r.setFromCamera(new T.Vector2(px / this.w * 2 - 1, 1 - py / this.h * 2), this.cam); const h = r.intersectObject(this.mesh)[0]; if (!h) return null; const D = this.D; return { i: Math.min(D.W.length - 1, Math.floor(h.uv.x * D.W.length)), j: Math.min(D.F.length - 1, Math.floor(h.uv.y * D.F.length)), v: h.uv.y }; }
+  frame(dt) { const z = this.view, g = this.goal, e = 1 - Math.exp(-dt * 7), near = Math.min(1, Math.max(0, (g.z / this.home - .12) / .5)); this.wind += ((this.calm ? 0 : near) - this.wind) * e; for (const k of ['x', 'y', 'z']) z[k] += (g[k] - z[k]) * e; this.acc = Math.min(.05, (this.acc || 0) + dt); while (this.acc > 1 / 60) { this.step(1 / 60); this.acc -= 1 / 60; } this.geo.attributes.position.array.set(this.p); this.geo.attributes.position.needsUpdate = true; this.geo.computeVertexNormals(); this.cam.position.set(z.x, z.y, z.z); this.R.render(this.scene, this.cam); }
+}
