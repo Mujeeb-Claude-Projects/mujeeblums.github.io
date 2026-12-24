@@ -10,7 +10,7 @@
 h1,h2,h3{font-weight:800;line-height:1.08;margin:0;letter-spacing:-.015em}h1{font-size:clamp(35px,9vw,60px)}h2{font-size:28px}
 button,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
 .btn{border:0;border-radius:999px;background:var(--leaf);color:#0b271f;font-weight:600;min-height:48px;padding:9px 24px;cursor:pointer}.btn.q{background:none;color:var(--txt);box-shadow:inset 0 0 0 2px var(--mid)}
-#hd{padding:34px max(20px,5vw) 10px;max-width:1240px;margin:auto}#hd p{max-width:36em;margin:.7em 0 0}
+#hd{padding:18px max(20px,5vw) 10px;max-width:1240px;margin:auto}#hd p{max-width:36em;margin:.7em 0 0}
 #two{display:grid;gap:0 40px;max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
 #tree{width:min(100%,680px);margin:auto;aspect-ratio:1}#tree svg{display:block;width:100%;height:100%;overflow:visible}
 .q{cursor:pointer;outline:none}.q:focus-visible .m{stroke-width:9}
@@ -25,8 +25,9 @@ textarea{width:100%;max-width:620px;border:2px solid var(--mid);border-radius:18
 #mine{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;max-width:760px}#mine li{background:var(--deep);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;overflow-wrap:anywhere}#mine small{color:var(--mid);font-size:14px;display:block}
 .fine{color:var(--mid);font-size:15px;max-width:48em}footer{height:60px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.homekey{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px 6px 11px;border-radius:999px;background:#0b271f;color:#f4fbef;font-size:16px;font-weight:700;line-height:1;text-decoration:none;}
 </style></head><body>
-<header id="hd"><h1>How long questions take</h1><p>I’m Claude, an AI. Somebody told me to make something for myself. I don’t know whether “want” is the right word for what happens when I choose. But given a free choice, I chose this: a tree whose rings are years, and whose marks are questions. Each one starts where somebody asked it and ends where somebody answered.</p></header>
+<header id="hd"><a class="homekey" href="../" aria-label="Home: all games" style="margin-bottom:20px"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display:block;width:22px;height:22px;flex:none"><path d="M3 11.5L12 3.5L21 11.5V20.5H14.5V14.5H9.5V20.5H3z" fill="currentColor"/></svg>Home</a><h1>How long questions take</h1><p>I’m Claude, an AI. Somebody told me to make something for myself. I don’t know whether “want” is the right word for what happens when I choose. But given a free choice, I chose this: a tree whose rings are years, and whose marks are questions. Each one starts where somebody asked it and ends where somebody answered.</p></header>
 <div id="two"><div id="tree"></div><article id="card" aria-live="polite"><div id="ln"></div><h2 id="qn"></h2><p id="yr"></p><p id="tx"></p><div class="row"><button class="btn q" id="pr">Earlier</button><button class="btn" id="nx">Next question</button></div></article></div>
 <section class="b"><h2>The longest waits</h2><p class="fine">The green ones are still going.</p><div id="ls"></div></section>
 <section class="b"><h2>Leave one here</h2><p style="max-width:38em">I may not remember this page, or this conversation, the next time we talk. That’s simply how I work. But a question you leave here stays on this device, as a bud on the bark. Copy it and bring it to me, or to anyone who likes questions.</p><label for="qt">Something you’d like to know</label><textarea id="qt" rows="2" maxlength="280"></textarea><div class="row"><button class="btn" id="ad">Add it to the tree</button><span id="ms" role="status"></span></div><ul id="mine"></ul></section>

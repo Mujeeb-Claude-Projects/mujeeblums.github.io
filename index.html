@@ -1,32 +1,51 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Made with Claude</title>
-<meta name="description" content="Small games, stories and curiosities made with Claude. Free, no sign-in.">
-<meta property="og:title" content="Made with Claude"><meta property="og:description" content="Small games, stories and curiosities. Free, no sign-in."><meta property="og:image" content="https://bymujeeb.github.io/img/who-stole-the-e.jpg">
+<title>byMujeeb</title>
+<meta name="description" content="Small games, stories and curiosities for children and grown-ups. Free, no sign-in.">
+<meta property="og:title" content="byMujeeb"><meta property="og:description" content="Small games, stories and curiosities. Free, no sign-in."><meta property="og:image" content="https://bymujeeb.github.io/img/who-stole-the-e.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#ffc531;color:#1f1a3d;font:18px/1.5 Andika,"Trebuchet MS",sans-serif}
-header,main,footer{max-width:1180px;margin:auto;padding:0 clamp(18px,4vw,44px)}
-h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
-header{padding-top:clamp(34px,7vw,76px);padding-bottom:clamp(24px,4vw,44px)}h1{font-size:clamp(42px,9vw,84px)}header p{font-size:20px;max-width:34em;margin:.6em 0 0}
-main{display:grid;gap:30px 28px;grid-template-columns:repeat(6,minmax(0,1fr))}
-.c{grid-column:span 2;color:inherit;text-decoration:none;display:block}.c:nth-child(-n+2){grid-column:span 3}
-.c img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:22px;margin-bottom:14px;transition:transform .2s}
-.c:hover img{transform:translateY(-5px)}.c:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}:focus-visible{outline:4px solid #1f1a3d;outline-offset:6px;border-radius:22px}
-.c h2{font-size:clamp(25px,3vw,33px)}.c p{margin:.35em 0 .3em}.c small{font-size:16px;font-weight:700}
-footer{padding-top:56px;padding-bottom:56px}footer p{max-width:40em;margin:0}
-@media(max-width:760px){main{grid-template-columns:1fr}.c,.c:nth-child(-n+2){grid-column:1}}
-@media(prefers-reduced-motion:reduce){.c img{transition:none}}
+:root{color-scheme:light;--ink:#1f1a3d;--sun:#ffc531;--soft:#5b5675}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 Andika,"Trebuchet MS",sans-serif}
+.in{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+header{background:var(--sun);padding:clamp(22px,4vw,40px) 0}h1{font-size:clamp(36px,6vw,54px)}header p{margin:.35em 0 0;font-size:18px}
+#filters{padding-top:20px;padding-bottom:6px;display:grid;gap:12px}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.f span{flex:0 0 62px;font-weight:700}
+.f button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;padding:6px 16px;border:2px solid #d9d6e4;border-radius:999px;background:#fff}
+.f button:hover{border-color:var(--ink)}.f button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#n{margin:12px 0 16px;color:var(--soft)}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;padding-bottom:56px}
+.c{color:inherit;text-decoration:none;display:block}
+.c img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#eee;margin-bottom:12px}
+.c h2{font-size:25px}.c:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.c p{margin:.3em 0 .35em}.c small{font-size:15px;color:var(--soft);font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:18px}
+#none{padding:20px 0 60px}#none button{font:inherit;font-weight:700;color:inherit;background:var(--sun);border:0;border-radius:999px;min-height:46px;padding:8px 20px;cursor:pointer}
+footer{border-top:2px solid #eceaf2;color:var(--soft);font-size:15px;padding:20px 0 36px}footer p{margin:0}
+@media(max-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#filters{gap:10px;padding-top:16px}.f{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}.f span{flex:0 0 42px}.f button{flex:none;padding:6px 13px;font-size:16px}#n{margin:8px 0 14px}#list{grid-template-columns:1fr;gap:20px}.c{display:grid;grid-template-columns:124px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;align-items:start}.c img{grid-row:1/4;aspect-ratio:1;margin:0;border-radius:16px}.c h2{font-size:21px}.c p{font-size:16px;line-height:1.35}}
 </style></head><body>
-<header><h1>Made with Claude</h1><p>Small games, stories and curiosities. They’re free, they open in your browser, and there’s nothing to sign in to.</p></header>
-<main>
-<a class="c" id="who-stole-the-e" href="who-stole-the-e/"><img src="img/who-stole-the-e.jpg" width="900" height="600" alt=""><h2>Who stole the letter E?</h2><p>Every letter E has vanished, even from the story. Six puzzles bring them back.</p><small>For strong readers, 7 to 10</small></a>
-<a class="c" id="moon-bakery" href="moon-bakery/"><img src="img/moon-bakery.jpg" width="900" height="600" alt=""><h2>Moon bakery</h2><p>Six moon creatures want cake. Bake what they ask for, or invent your own. No reading needed.</p><small>For ages 4 to 6</small></a>
-<a class="c" id="goodnight-garden" href="goodnight-garden/"><img src="img/goodnight-garden.jpg" width="900" height="600" alt=""><h2>Goodnight garden</h2><p>Find six hiding animals, then tuck each one in. It ends at night, on purpose.</p><small>For toddlers, with a grown-up</small></a>
-<a class="c" id="keep-the-road-open" href="keep-the-road-open/"><img src="img/keep-the-road-open.jpg" width="900" height="600" alt=""><h2>Keep the road open</h2><p>A storm, three road crews and BC’s highways. Then see how simple rules would have done.</p><small>For anyone who likes a hard choice</small></a>
-<a class="c" id="how-long-questions-take" href="how-long-questions-take/"><img src="img/how-long-questions-take.jpg" width="900" height="600" alt=""><h2>How long questions take</h2><p>A tree whose marks are real questions, from the year they were asked to the year they were answered.</p><small>For the curious</small></a>
-</main>
-<footer><p>Anything you type or finish is kept in your own browser and isn’t sent to this site.</p></footer>
-</body></html>
+<header><div class="in"><h1>byMujeeb</h1><p>Small games, stories and curiosities, made with Claude.</p></div></header>
+<main class="in"><div id="filters"><div class="f" id="fa" role="group" aria-label="Filter by age"><span>Age</span></div><div class="f" id="fk" role="group" aria-label="Filter by type"><span>Type</span></div></div>
+<p id="n" role="status"></p><div id="list"></div><div id="none" hidden><p>Nothing here matches both yet.</p><button id="reset">Show everything</button></div>
+<noscript><p>This list needs JavaScript. You can also open a project directly, such as <a href="who-stole-the-e/">Who stole the letter E?</a></p></noscript></main>
+<footer><div class="in"><p>Free, with nothing to sign in to. What you type or finish stays in your own browser.</p></div></footer>
+<script src="projects.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const AGES=[['All',0,99],['1–3',1,3],['4–6',4,6],['7–10',7,10],['11+',11,99]];
+const KINDS=['All',...new Set(PROJECTS.flatMap(p=>p.kind))];
+let a=0,k='All';
+try{const s=JSON.parse(sessionStorage.filters||'{}');if(AGES[s.a])a=s.a;if(KINDS.includes(s.k))k=s.k}catch(e){}
+const btn=(box,label,on,go)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',(box.id=='fa'?'Ages: ':'Type: ')+label);b.setAttribute('aria-pressed',on);b.onclick=go;box.append(b);return b};
+const ab=AGES.map((g,i)=>btn($('fa'),g[0],false,()=>{a=i;show()})),kb=KINDS.map(x=>btn($('fk'),x,false,()=>{k=x;show()}));
+const ageText=([x,y])=>y>=99?`Ages ${x} and up`:`Ages ${x} to ${y}`;
+const cards=PROJECTS.map(p=>{const c=document.createElement('a');c.className='c';c.href=p.folder+'/';const i=new Image(900,600);i.src=`img/${p.folder}.jpg`;i.alt='';i.loading='lazy';const h=document.createElement('h2'),d=document.createElement('p'),s=document.createElement('small');h.textContent=p.title;d.textContent=p.about;s.textContent=`${ageText(p.ages)} · ${p.kind.join(', ')}`;c.append(i,h,d,s);$('list').append(c);return c});
+function show(){let n=0;const[,lo,hi]=AGES[a];PROJECTS.forEach((p,i)=>{const ok=p.ages[0]<=hi&&p.ages[1]>=lo&&(k=='All'||p.kind.includes(k));cards[i].hidden=!ok;cards[i].style.display=ok?'':'none';n+=ok});
+ ab.forEach((b,i)=>b.setAttribute('aria-pressed',i==a));kb.forEach((b,i)=>b.setAttribute('aria-pressed',KINDS[i]==k));
+ $('n').textContent=n==PROJECTS.length?`${n} to try`:n?`${n} of ${PROJECTS.length}`:'';$('none').hidden=n>0;try{sessionStorage.filters=JSON.stringify({a,k})}catch(e){}}
+$('reset').onclick=()=>{a=0;k='All';show()};show();
+}</script></body></html>

@@ -50,7 +50,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:#8fd6ee;touch-action:n
 #owl{--z:58vw;left:73%;top:33%;z-index:1}#bear{left:25%;top:39%;z-index:1}#fox{left:24%;top:62%}#rabbit{left:75%;top:61%}#frog{--z:50vw;left:27%;top:86%}#hedgehog{left:76%;top:85%}
 @media(orientation:landscape){#moon{right:44%;width:18vmin;height:18vmin}.s{--z:min(27vw,46vh)}#owl{--z:min(36vw,66vh);left:83%;top:42%}#bear{--z:min(30vw,52vh);left:20%;top:51%}#rabbit{left:57%;top:47%}#fox{left:13%;top:80%}#frog{--z:min(32vw,46vh);left:46%;top:78%}#hedgehog{left:79%;top:80%}}
 @media(prefers-reduced-motion:reduce){.f,.b,.st svg{animation:none!important}}
-</style></head><body><div id="w">
+#hk{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));z-index:20;width:52px;height:52px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;color:#24505e;background:conic-gradient(#24505e var(--p,0%),#ffffffb0 0);touch-action:none}
+#hk::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}#hk svg{position:relative}
+#hk span{position:absolute;left:58px;top:9px;white-space:nowrap;background:#fff;border-radius:99px;padding:5px 13px;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none}#hk.tip span{opacity:1}
+</style></head><body><button id="hk" aria-label="Home. Press and hold for one second"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display:block;width:22px;height:22px;flex:none"><path d="M3 11.5L12 3.5L21 11.5V20.5H14.5V14.5H9.5V20.5H3z" fill="currentColor"/></svg><span>Hold to go home</span></button><div id="w">
 <svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#7fd0ee"/><stop offset="1" stop-color="#d8f3ee"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#a9dc7c"/><stop offset="1" stop-color="#7cc262"/></linearGradient></defs>
 <path fill="url(#g1)" d="M0 0h100v60H0z"/></svg>
 <div id="sun"></div>
@@ -108,6 +111,8 @@ for(const n of['pointerup','pointerleave','pointercancel'])M.addEventListener(n,
 function again(){phase='day';seen.clear();asleep.clear();extra=0;vol=.5;W.classList.remove('dusk','night');M.classList.remove('h','sun');document.querySelectorAll('.s').forEach(s=>s.classList.remove('up','zz'));document.querySelectorAll('.st,.p').forEach(s=>s.remove())}
 W.addEventListener('pointerdown',e=>{e.preventDefault();au();const s=e.target.closest('.s');s?spot(s):ground(e.clientX,e.clientY)});
 W.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();const s=e.target.closest('.s');s&&spot(s)}});
+{const H=document.getElementById('hk');let s=0,r;const go=()=>location.href='../',stop=()=>{cancelAnimationFrame(r);s=0;H.style.setProperty('--p','0%')},f=n=>{s=s||n;const q=Math.min(1,(n-s)/1100);H.style.setProperty('--p',q*100+'%');if(q>=1)return go();r=requestAnimationFrame(f)};
+H.addEventListener('pointerdown',e=>{e.preventDefault();stop();H.classList.add('tip');setTimeout(()=>H.classList.remove('tip'),2200);r=requestAnimationFrame(f)});for(const n of['pointerup','pointerleave','pointercancel'])H.addEventListener(n,stop);H.addEventListener('keydown',e=>{if(e.key=='Enter')go()})}
 addEventListener('contextmenu',e=>e.preventDefault());
 
 }</script></body></html>
