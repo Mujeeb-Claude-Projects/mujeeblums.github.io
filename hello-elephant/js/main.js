@@ -41,11 +41,13 @@ let quality = +(Q.get('q') || 0), pr = 1;
 function size() {
   const w = view.w = innerWidth, h = view.h = innerHeight, a = w / h; pr = Math.min(devicePixelRatio || 1, [2, 1.5, 1.15, 0.85][quality]);
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false); cam.aspect = a;
-  view.base = Math.max(1.92 / a, a < 0.8 ? 3.45 : 3.3); view.low = a < 0.8 ? 0.205 : 0.155; frame(); W.leafSet(view.base * a / 2 * 0.70); W.aspect.value = a; cam.updateProjectionMatrix(); aim(0);
+  const near = Math.max(1.92 / a, a < 0.8 ? 3.45 : 3.3); view.base = Math.max(2.62 / a, near);   // on a phone held upright, both ears fit from side to side
+  view.far = Math.max(view.base * 1.28, near * 1.42, 5.7);   // and this is how far back it steps for Mama
+  view.low = a < 0.8 ? 0.205 : 0.155; frame(); W.leafSet(view.base * a / 2 * 0.70, Math.max(3.05, view.front + 0.73)); W.aspect.value = a; cam.updateProjectionMatrix(); aim(0);
   const s = document.getElementById('sun').getBoundingClientRect(); W.sunAt.value.set((s.left + s.width / 2) / w, 1 - (s.top + s.height / 2) / h);
 }
 // view.pull (0..1) steps the camera back, very slowly, to make room for Mama
-function frame() { view.vis = view.base * (1 + 0.42 * view.pull.x); view.D = view.vis / 2 / Math.tan(13 * Math.PI / 180); view.half = view.vis * view.w / view.h / 2; view.cy = view.vis * (0.5 - view.low);
+function frame() { view.vis = view.base + (view.far - view.base) * view.pull.x; view.D = view.vis / 2 / Math.tan(13 * Math.PI / 180); view.half = view.vis * view.w / view.h / 2; view.cy = view.vis * (0.5 - view.low);
   const eye = view.cy + 0.55; view.front = view.D * (1 - eye / (eye - view.cy + view.vis / 2)); }   // front = how near the glass the ground can still be seen
 const par = new THREE.Vector2(), parT = new THREE.Vector2();   // the camera drifts a hair with the finger: depth without dizziness
 const still = matchMedia('(prefers-reduced-motion: reduce)');

@@ -91,8 +91,12 @@ export class World {
     P.push(0, 1, 0.28); const cnt = P.length / 3, col = new Uint8Array(cnt * 4);
     for (let i = 0; i < cnt; i++) { const y = P[i * 3 + 1], t = mix3(hex('#5a9c38'), hex('#b9d95a'), Math.pow(y, 0.8)); col.set([t[0] * 255, t[1] * 255, t[2] * 255, 255 * (0.25 + 0.75 * y)], i * 4); N.push(0, 0.92, 0.38); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 4, true)); g.setIndex([0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4, 4, 5, 6]);
-    const m = this.grassMesh = new THREE.InstancedMesh(g, clay({ bump: 0, sway: 0.16, sss: 0.55, gloss: 0, side: THREE.DoubleSide }), n), c = new THREE.Color();
+    const m = this.grassMesh = new THREE.InstancedMesh(g, clay({ bump: 0, sway: 0.16, sss: 0.55, gloss: 0, side: THREE.DoubleSide }), n + 420), c = new THREE.Color();
     let i = 0, guard = 0;
+    // a strip right at the front, which only a tall phone can see (its own dice, so the rest of the meadow stays as it was)
+    let sd = 7; const f = (a, b) => { sd = (sd * 16807) % 2147483647; return a + (b - a) * sd / 2147483647; };
+    for (let q = 0; q < 60; q++) { const cx = f(-1.5, 1.5), cz = 2.75 + 2.5 * q / 60, tall = f(0.07, 0.14), tint = f(0.80, 1.14); for (let j = 0; j < 7; j++, i++) { const x = cx + f(-0.13, 0.13), z = cz + f(-0.10, 0.10), h = tall * f(0.65, 1.2); M.compose(Vv.set(x, groundY(x, z) - 0.01, z), Qn.setFromEuler(Eu.set(f(-0.25, 0.35), f(-1.1, 1.1), f(-0.45, 0.45), 'YXZ')), Sc.set(f(0.8, 1.3), h, h)); m.setMatrixAt(i, M); m.setColorAt(i, c.setRGB(tint * f(0.92, 1.1), tint, tint * f(0.75, 1.0))); } }
+    n += i;
     while (i < n && guard++ < 60000) {
       // tufts
       const a = rr(0, 6.2832), r = 0.95 + Math.pow(rnd(), 1.4) * 5.8, cx = Math.cos(a) * r * 1.15, cz = Math.sin(a) * r * 0.95 + 0.1; if (cz > 3.4) continue;
@@ -137,9 +141,9 @@ export class World {
   frame() { // big leaves at the very front corners give the picture depth
     const m = this.leaves = new THREE.InstancedMesh(this.geo.leaf, clay({ bump: 0.3, scale: 1.2, sway: 0.05, sss: 0.35, side: THREE.DoubleSide }), 14); m.frustumCulled = false; this.scene.add(m); this.leafSet(1.0);
   }
-  leafSet(half) { // half = half width of the view at the front plane
+  leafSet(half, z = 3.05) { // half = half width of the view at the front plane, z = how near that plane is
     const L = [[-1.02, 0.75, 0.62, 0.62], [-0.90, 0.25, 0.80, 0.52], [-1.12, 1.15, 0.45, 0.70], [-0.84, -0.40, 1.02, 0.38], [1.04, -0.75, 0.62, 0.60], [0.93, -0.20, 0.82, 0.50], [1.14, -1.2, 0.45, 0.68], [0.86, 0.45, 1.02, 0.36]];
-    L.forEach(([x, ry, tilt, s], i) => this.leaves.setMatrixAt(i, place(x * half, groundY(x * half, 2.7) - 0.10, 3.05 + (i % 3) * 0.07, tilt, ry, 0, s))); this.leaves.count = L.length; this.leaves.instanceMatrix.needsUpdate = true;
+    L.forEach(([x, ry, tilt, s], i) => this.leaves.setMatrixAt(i, place(x * half, groundY(x * half, z - 0.35) - 0.10, z + (i % 3) * 0.07, tilt, ry, 0, s))); this.leaves.count = L.length; this.leaves.instanceMatrix.needsUpdate = true;
   }
   update(dt) {
     this.fl = this.fl.filter(f => !f.gone || f.g.x > 0.03); const t = shared.uTime.value; let n = { daisy: 0, pink: 0, poppy: 0 };
